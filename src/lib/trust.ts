@@ -1,45 +1,62 @@
 // 신뢰 정보 단일 출처 — 등록·수상·언론 보도·함께한 곳·프로그램 성과.
 // /program · /business 가 같은 값을 쓴다. 사실 확인된 것만 넣는다.
 
-/** 등록·수상 이력 — Credentials.astro 가 상패처럼 그린다 */
-export const credentials: {
-  emblem: 'laurel' | 'shield';
-  /** 엠블럼 가운데 글자 */
-  mark: string;
-  org: string;
+/**
+ * 글루밍 소식 — 수상·선정·등록·보도를 한 목록에 최신순으로. Credentials.astro 가 매거진 목록처럼 그린다.
+ * 원문이 있는 항목은 회사 매거진(glumate.co.kr/magazine) 또는 기사 원문으로 연결한다(본문·사진은 가져오지 않는다).
+ * 사실 확인된 것만 넣는다.
+ */
+export type NewsKind = '수상' | '선정' | '등록' | '보도';
+export const news: {
+  kind: NewsKind;
   date?: string;
+  org: string;
   title: string;
-  sub: string;
+  summary: string;
+  url?: string;
 }[] = [
   {
-    emblem: 'laurel',
-    mark: '대상',
-    org: '대전광역시',
-    date: '2026.10',
-    title: '장대 웰니스 메이커스 프로그램 대상',
-    sub: '대전광역시장상 수상',
+    kind: '수상',
+    date: '2026.11.27',
+    org: '(사)한국창업학회',
+    title: '창업아이디어경진대회(전국) 최우수상',
+    summary: '2026 추계학술대회 창업아이디어경진대회에서 글루밍 아이디어로 최우수상을 받았어요.',
+    url: 'https://glumate.co.kr/magazine/kase-idea-award/',
   },
   {
-    emblem: 'shield',
-    mark: '등록',
+    kind: '보도',
+    date: '2026.11.10',
+    org: '스타트업타임즈',
+    title: '글루메이트, ‘장대 웰니스 메이커스’ 대상 수상…혈당 체험 프로그램 전개',
+    summary: '대상 수상과 시민 혈당 체험 프로그램 소식이 기사로 실렸어요.',
+    url: 'https://www.startuptimes.kr/article/%EA%B8%80%EB%A3%A8%EB%A9%94%EC%9D%B4%ED%8A%B8-%EC%9E%A5%EB%8C%80-%EC%9B%B0%EB%8B%88%EC%8A%A4-%EB%A9%94%EC%9D%B4%EC%BB%A4%EC%8A%A4-%EB%8C%80%EC%83%81-%EC%88%98%EC%83%81%ED%98%88%EB%8B%B9-%EC%B2%B4%ED%97%98-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EC%A0%84%EA%B0%9C',
+  },
+  {
+    kind: '선정',
+    date: '2026.11.09',
+    org: '충남대학교 소프트웨어중심대학사업단',
+    title: '2026년 CNU SW우수창업기업 선정',
+    summary: '글루밍을 만드는 글루메이트가 SW우수창업기업으로 선정됐어요.',
+    url: 'https://glumate.co.kr/magazine/cnu-sw-startup/',
+  },
+  {
+    kind: '수상',
+    date: '2026.10.17',
+    org: '대전광역시',
+    title: '장대 웰니스 메이커스 프로그램 대상',
+    summary: '대전광역시장상을 받고, 이어서 장대동 상인·주민과 혈당 체험을 함께했어요.',
+    url: 'https://glumate.co.kr/magazine/jangdae-wellness-makers/',
+  },
+  {
+    kind: '등록',
     org: '국민건강보험공단',
-    title: '당뇨병 관리기기 준요양기관',
-    sub: '등록업소',
+    title: '당뇨병 관리기기 준요양기관 등록업소',
+    summary: '국민건강보험공단에 당뇨병 관리기기 준요양기관으로 등록되어 있어요.',
   },
 ];
 
-/**
- * 언론 보도 — 최신순. 제목은 기사 원문 그대로 쓴다.
- * 기사 본문·사진은 저작권 때문에 가져오지 않고 원문으로 연결한다.
- */
-export const press: { outlet: string; date: string; title: string; url: string }[] = [
-  {
-    outlet: '스타트업타임즈',
-    date: '2026.11.10',
-    title: '글루메이트, ‘장대 웰니스 메이커스’ 대상 수상…혈당 체험 프로그램 전개',
-    url: 'https://www.startuptimes.kr/article/%EA%B8%80%EB%A3%A8%EB%A9%94%EC%9D%B4%ED%8A%B8-%EC%9E%A5%EB%8C%80-%EC%9B%B0%EB%8B%88%EC%8A%A4-%EB%A9%94%EC%9D%B4%EC%BB%A4%EC%8A%A4-%EB%8C%80%EC%83%81-%EC%88%98%EC%83%81%ED%98%88%EB%8B%B9-%EC%B2%B4%ED%97%98-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EC%A0%84%EA%B0%9C',
-  },
-];
+/** 회사 매거진 전체 목록 */
+export const magazineUrl = 'https://glumate.co.kr/magazine/';
 
 /**
  * 지식재산 — 상패 아래 한 줄로 작게. '출원'과 '등록'을 섞지 않는다 (출원은 아직 심사 중).

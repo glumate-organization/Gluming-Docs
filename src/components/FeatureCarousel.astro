@@ -1,0 +1,320 @@
+---
+// 홈 기능 카드 — 왼쪽에 제목, 오른쪽에 가로로 넘기는 카드 (회사 사이트 glumate.co.kr 기술 섹션과 같은 결).
+// 카드 = 위: 생활 장면 루프 영상 + 그 위에 떠오르는 실제 앱 화면 조각 / 아래: 번호 · 기능 이름 · 질문.
+// 카드가 화면에 들어오면 앱 화면 조각이 아래에서 떠오르고, 이후 천천히 둥실거린다. 모션 줄이기 설정에서는 멈춘 채로 보인다.
+import { Image, getImage } from 'astro:assets';
+import { featureScenes, featureUi } from '../lib/assets';
+import { features } from '../lib/features';
+
+const order = ['meal-sim', 'after-meal', 'daily', 'report', 'move', 'mate'];
+const items = await Promise.all(
+  order.map(async (slug) => {
+    const f = features.find((x) => x.slug === slug)!;
+    const scene = featureScenes[slug];
+    const poster = (await getImage({ src: scene.poster, width: 840, format: 'webp' })).src;
+    return { f, scene, poster, ui: featureUi[slug] };
+  })
+);
+---
+
+<section class="fc" aria-labelledby="fc-title">
+  <div class="fc-inner">
+    <div class="fc-intro">
+      <p class="eyebrow">기능</p>
+      <h2 id="fc-title" class="fc-title">궁금한 것부터<br />눌러 보세요</h2>
+      <p class="fc-sub">질문마다 실제 앱 화면으로 답해 둔 페이지가 있어요.</p>
+      <div class="fc-actions">
+        <a class="fc-all" href="/features">기능 전체 보기</a>
+        <div class="fc-nav">
+          <button type="button" class="fc-btn" data-dir="-1" aria-label="이전 카드">←</button>
+          <button type="button" class="fc-btn" data-dir="1" aria-label="다음 카드">→</button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="fc-track" data-fc-track>
+      {
+        items.map(({ f, scene, poster, ui }, i) => (
+          <li class="fc-item">
+            <a class="fc-card" href={`/features/${f.slug}`}>
+              <div class="fc-media">
+                <video
+                  class="fc-video"
+                  src={scene.video}
+                  poster={poster}
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-hidden="true"
+                />
+                <div class="fc-ui">
+                  <Image src={ui} alt="" widths={[360, 560]} sizes="(max-width: 760px) 70vw, 300px" loading="lazy" />
+                </div>
+              </div>
+              <div class="fc-body">
+                <p class="fc-meta">
+                  <span class="fc-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="fc-chip">{f.name}</span>
+                </p>
+                <h3 class="fc-q">{f.question}</h3>
+                <p class="fc-a">{f.answer}</p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  // 화면에 들어온 카드만 영상을 재생하고 앱 화면 조각을 띄운다. 나간 카드는 멈춰서 배터리를 아낀다.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const track = document.querySelector<HTMLElement>('[data-fc-track]');
+  if (track) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          const card = e.target as HTMLElement;
+          const video = card.querySelector('video');
+          if (e.isIntersecting) {
+            card.classList.add('is-in');
+            if (video && !reduce) video.play().catch(() => {});
+          } else if (video) {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.45 }
+    );
+    track.querySelectorAll('.fc-card').forEach((c) => io.observe(c));
+
+    document.querySelectorAll<HTMLButtonElement>('.fc-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = track.querySelector<HTMLElement>('.fc-item');
+        const step = card ? card.offsetWidth + 20 : 360;
+        track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+  }
+</script>
+
+<style>
+  .fc {
+    padding: clamp(64px, 8vw, 112px) 0;
+    overflow: hidden;
+  }
+  /* 왼쪽 제목은 본문 컨테이너 왼쪽 선에 맞추고, 카드 줄은 화면 오른쪽 끝까지 흐른다 */
+  .fc-inner {
+    --gutter: max(20px, calc((100vw - var(--maxw)) / 2 + 20px));
+    display: grid;
+    grid-template-columns: minmax(240px, 300px) 1fr;
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+    padding-left: var(--gutter);
+  }
+  .fc-title {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-title);
+    letter-spacing: -0.045em;
+  }
+  .fc-sub {
+    margin-top: var(--sp-4);
+    color: var(--text-2);
+    font-size: var(--fs-body);
+    line-height: 1.7;
+  }
+  .fc-actions {
+    margin-top: var(--sp-6);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+  }
+  .fc-all {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 22px;
+    border-radius: var(--r-lg);
+    background: var(--pine);
+    color: var(--on-dark);
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    transition: background var(--dur-2) var(--ease);
+  }
+  .fc-all:hover {
+    background: var(--sage-dark);
+  }
+  .fc-nav {
+    display: flex;
+    gap: 8px;
+  }
+  .fc-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    transition: border-color var(--dur-2) var(--ease);
+  }
+  .fc-btn:hover {
+    border-color: var(--text);
+  }
+
+  .fc-track {
+    list-style: none;
+    margin: 0;
+    padding: 4px var(--gutter, 20px) 12px 0;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    scrollbar-width: none;
+  }
+  .fc-track::-webkit-scrollbar {
+    display: none;
+  }
+  .fc-item {
+    flex: 0 0 clamp(290px, 29vw, 400px);
+    scroll-snap-align: start;
+  }
+
+  .fc-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--r-2xl);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    color: var(--text);
+    transition: border-color var(--dur-2) var(--ease);
+  }
+  .fc-card:hover {
+    border-color: var(--border-strong);
+  }
+  .fc-card:focus-visible {
+    outline: 2px solid var(--sage-dark);
+    outline-offset: 3px;
+  }
+
+  .fc-media {
+    position: relative;
+    aspect-ratio: 4 / 3.4;
+    overflow: hidden;
+    background: var(--card-soft);
+  }
+  .fc-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+  .fc-card:hover .fc-video {
+    transform: scale(1.04);
+  }
+  /* 실제 앱 화면 조각 — 장면 아래쪽에 카드처럼 떠 있다 */
+  .fc-ui {
+    position: absolute;
+    left: 9%;
+    right: 9%;
+    bottom: 7%;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 22px 44px -18px rgba(30, 24, 16, 0.55);
+  }
+  .fc-ui :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .fc-body {
+    padding: var(--sp-5) clamp(20px, 2vw, 26px) var(--sp-6);
+  }
+  .fc-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .fc-num {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--text-3);
+    letter-spacing: 0.08em;
+  }
+  .fc-chip {
+    padding: 4px 12px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--border-strong);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--sage-dark);
+  }
+  .fc-q {
+    margin-top: var(--sp-4);
+    font-size: clamp(19px, 1.7vw, 22px);
+    line-height: 1.38;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .fc-a {
+    margin-top: var(--sp-3);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    line-height: 1.65;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fc-ui {
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      transition:
+        opacity 0.7s var(--ease),
+        transform 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+    }
+    .fc-card.is-in .fc-ui {
+      opacity: 1;
+      transform: none;
+      animation: fc-bob 5s 1s ease-in-out infinite;
+    }
+    .fc-card:hover .fc-ui {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes fc-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .fc-inner {
+      grid-template-columns: 1fr;
+      padding-left: 20px;
+    }
+    .fc-intro {
+      padding-right: 20px;
+    }
+    .fc-track {
+      padding-right: 20px;
+    }
+    .fc-item {
+      flex-basis: min(82vw, 360px);
+    }
+  }
+</style>

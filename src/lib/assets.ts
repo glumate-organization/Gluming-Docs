@@ -290,6 +290,51 @@ export const featureLoops = {
   glassPoster: loopGlassPoster,
 };
 
+// ── 홈 기능 카드 장면 (FeatureCarousel) ─────────────────────
+// 생활 장면 4초 루프 + 그 위에 얹는 실제 앱 화면 조각. 장면 사진은 사이트에서 여기에만 쓴다.
+import sceneMealSim from '../assets/scenes/meal-sim.mp4';
+import sceneAfterMeal from '../assets/scenes/after-meal.mp4';
+import sceneDaily from '../assets/scenes/daily.mp4';
+import sceneReport from '../assets/scenes/report.mp4';
+import sceneMove from '../assets/scenes/move.mp4';
+import sceneMate from '../assets/scenes/mate.mp4';
+import sceneMealSimPoster from '../assets/scenes/meal-sim.jpg';
+import sceneAfterMealPoster from '../assets/scenes/after-meal.jpg';
+import sceneDailyPoster from '../assets/scenes/daily.jpg';
+import sceneReportPoster from '../assets/scenes/report.jpg';
+import sceneMovePoster from '../assets/scenes/move.jpg';
+import sceneMatePoster from '../assets/scenes/mate.jpg';
+import uiMealSim from '../assets/ui/meal-sim.png';
+import uiAfterMeal from '../assets/ui/after-meal.png';
+import uiDaily from '../assets/ui/daily.png';
+import uiReport from '../assets/ui/report.png';
+import uiMove from '../assets/ui/move.png';
+import uiMate from '../assets/ui/mate.png';
+import loopWindowsill from '../assets/scenes/windowsill.mp4';
+import loopWindowsillPoster from '../assets/scenes/windowsill.jpg';
+
+export const featureScenes: Record<string, { video: string; poster: ImageMetadata }> = {
+  'meal-sim': { video: sceneMealSim as string, poster: sceneMealSimPoster },
+  'after-meal': { video: sceneAfterMeal as string, poster: sceneAfterMealPoster },
+  daily: { video: sceneDaily as string, poster: sceneDailyPoster },
+  report: { video: sceneReport as string, poster: sceneReportPoster },
+  move: { video: sceneMove as string, poster: sceneMovePoster },
+  mate: { video: sceneMate as string, poster: sceneMatePoster },
+};
+export const featureUi: Record<string, ImageMetadata> = {
+  'meal-sim': uiMealSim,
+  'after-meal': uiAfterMeal,
+  daily: uiDaily,
+  report: uiReport,
+  move: uiMove,
+  mate: uiMate,
+};
+/** 홈 글루밍즈 섹션 — 빈 창턱 장면 (네 친구가 그 위에 선다) */
+export const homeLoops = {
+  windowsill: loopWindowsill as string,
+  windowsillPoster: loopWindowsillPoster,
+};
+
 // ── 오브젝트 컷 (/program · /business) ─────────────────────
 // 단색 종이 배경 + 중심 오브젝트 하나. 사람·장면 대신 물건으로 생활을 말한다.
 import progCgmArm from '../assets/program/cgm-arm.jpg';
