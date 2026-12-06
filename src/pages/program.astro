@@ -560,11 +560,19 @@ const faqs = [
   }
 
   /* ── 교육 ── */
+  /* 가로선은 사진·글 두 칸 위로 한 줄 길게 긋고, 사진과 '교육' 라벨의 윗선을 맞춘다 */
   .teach-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(32px, 5vw, 72px);
-    align-items: center;
+    align-items: start;
+    border-top: 1px solid var(--rule);
+    padding-top: var(--sp-6);
+  }
+  .teach-copy :global(.sec-head) {
+    border-top: 0;
+    padding-top: 0;
+    margin-bottom: var(--sp-6);
   }
   .teach-figure {
     margin: 0;
