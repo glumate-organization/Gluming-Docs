@@ -387,10 +387,17 @@ import eduSensorDemo from '../assets/business/edu-sensor-demo.jpg';
 import eduHandsOn from '../assets/business/edu-hands-on.jpg';
 import citizenMeal from '../assets/business/citizen-meal.jpg';
 import citizenCafe from '../assets/business/citizen-cafe.jpg';
+// 위 실제 사진을 Higgsfield(gpt_image_2_6)로 사이트 색감의 일러스트로 다시 그린 판본. 사진이 부담스럽다는 피드백(2026-12-07)
+import illuEduClass from '../assets/business/illu-edu-class.jpg';
+import illuEduHelp from '../assets/business/illu-edu-help.jpg';
+import illuMeal from '../assets/business/illu-meal.jpg';
 
 export const programPhotos = {
   sensorDemo: eduSensorDemo, // 강사가 팔에 센서 붙일 자리를 보여 주고 참여자가 따라 하는 장면 (2026.11.21 장대동)
   handsOn: eduHandsOn, // 테이블에서 한 분씩 센서 부착을 돕는 장면
   citizenMeal: citizenMeal, // 지역 식당에서 함께 식사하는 시민 프로그램
   citizenCafe: citizenCafe, // 카페에서 손 들고 이야기 나누는 시민 프로그램
+  illuClass: illuEduClass, // sensorDemo 일러스트판 (/program '이런 것도 했어요')
+  illuHelp: illuEduHelp, // handsOn 일러스트판
+  illuMeal: illuMeal, // citizenMeal 일러스트판
 };

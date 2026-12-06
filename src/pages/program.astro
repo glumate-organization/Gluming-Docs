@@ -16,23 +16,23 @@ const title = '혈당 관리 프로그램 도입 | 교육실에서, 동네 카�
 const description =
   '글루메이트는 기관·단체와 함께 혈당 관리 프로그램을 운영해요. 교육실에서 혈당관리 교육을 하고, 동네 카페에서 내 혈당 맞히기와 혈당 퀴즈를 함께해요.';
 
-// 이런 걸 했어요 — 실제 운영 사진(참여자 얼굴 흐림 처리본)
+// 이런 걸 했어요 — 실제 운영 사진을 일러스트로 다시 그린 판본(사진보다 덜 부담스럽게)
 const scenes = [
   {
-    img: programPhotos.sensorDemo,
-    alt: '교육실에서 강사가 자기 팔 뒤쪽에 센서 붙일 자리를 짚어 보이고, 참여자들이 같은 자세로 따라 하고 있다.',
+    img: programPhotos.illuClass,
+    alt: '일러스트: 교육실에서 강사가 팔 뒤쪽에 센서 붙일 자리를 짚어 보이고, 테이블에 앉은 참여자들이 같은 자세로 따라 하고 있다.',
     place: '교육실',
     text: '혈당이 무엇에 반응하는지, 교육을 진행했어요',
   },
   {
-    img: programPhotos.handsOn,
-    alt: '교육실 테이블에서 강사가 몸을 숙여 참여자의 센서 부착을 돕고 있다. 테이블 위에 센서 상자와 바구니가 놓여 있다.',
+    img: programPhotos.illuHelp,
+    alt: '일러스트: 테이블에서 강사가 몸을 숙여 참여자 팔에 센서를 붙여 주고, 주변 참여자들이 지켜보고 있다.',
     place: '교육실 테이블',
     text: '센서를 처음 붙이는 분들은 옆에서 한 분씩 도왔어요',
   },
   {
-    img: programPhotos.citizenMeal,
-    alt: '지역 식당에서 참여자들이 한 테이블에 모여 닭볶음탕과 찌개, 반찬을 함께 먹고 있다.',
+    img: programPhotos.illuMeal,
+    alt: '일러스트: 동네 식당에서 여러 사람이 한 테이블에 모여 찌개와 반찬을 함께 먹고 있다.',
     place: '동네 식당',
     text: '같이 밥 먹으며 혈당 이야기를 나눴어요',
   },
@@ -109,13 +109,13 @@ const faqs = [
       </SectionHead>
       <div class="scenes">
         {
-          scenes.map((sc, i) => (
-            <figure class:list={['scene', { 'is-lead': i === 0 }]}>
+          scenes.map((sc) => (
+            <figure class="scene">
               <Image
                 src={sc.img}
                 alt={sc.alt}
-                widths={i === 0 ? [640, 1000, 1400] : [480, 800]}
-                sizes={i === 0 ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 900px) 100vw, 38vw'}
+                widths={[480, 800]}
+                sizes="(max-width: 900px) 100vw, 380px"
                 loading="lazy"
               />
               <figcaption>
@@ -129,10 +129,11 @@ const faqs = [
     </div>
   </section>
 
-  <!-- 3. 참여자들이 남긴 말 — 한 문장씩 넘어간다. 동작 줄이기를 켜면 전부 목록으로 -->
-  <section class="section voices-sec">
-    <div class="container">
-      <div class="voices" data-voices>
+  <!-- 3. 참여자들이 남긴 말 — 좌우 꽉 찬 띠. 내리는 만큼 문장이 하나씩 바뀐다(화면에 붙어 있는 동안).
+       '동작 줄이기'를 켜면 붙지 않고 여섯 문장을 모두 펼쳐 보여 준다. -->
+  <section class="voices-sec" data-voices style={`--n: ${voices.length}`}>
+    <div class="voices-stick">
+      <div class="container voices-inner">
         <p class="voices-label">참여자들이 남긴 말</p>
         <ul class="voices-list">
           {
@@ -144,12 +145,12 @@ const faqs = [
             ))
           }
         </ul>
-        <div class="voices-dots" aria-hidden="true">
-          {voices.map((_, i) => <span class:list={['dot', { 'is-on': i === 0 }]} />)}
+        <div class="voices-foot">
+          <span class="voices-count" aria-hidden="true"><b data-voices-now>01</b> / {String(voices.length).padStart(2, '0')}</span>
+          <span class="voices-bar" aria-hidden="true"><span data-voices-bar></span></span>
+          <span class="voices-src">장대 웰니스 메이커스 참여자 설문(2026년 11월)에서 옮겼어요.</span>
         </div>
-        <p class="voices-src">장대 웰니스 메이커스 참여자 설문(2026년 11월)에서 옮겼어요.</p>
       </div>
-
     </div>
   </section>
 
@@ -166,27 +167,35 @@ const faqs = [
 </Layout>
 
 <script>
-  // 참여자 문장을 4.5초마다 하나씩 넘긴다. 화면 밖이거나 '동작 줄이기'면 멈춘다(동작 줄이기는 CSS로 전부 펼침).
-  const box = document.querySelector<HTMLElement>('[data-voices]');
-  if (box && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const items = [...box.querySelectorAll<HTMLElement>('.voice')];
-    const dots = [...box.querySelectorAll<HTMLElement>('.dot')];
-    let i = 0;
-    let timer: number | undefined;
-    const show = (n: number) => {
-      items[i].classList.remove('is-on');
-      dots[i].classList.remove('is-on');
-      i = n % items.length;
+  // 띠가 화면에 붙어 있는 동안 내린 만큼 문장을 바꾼다. '동작 줄이기'면 CSS가 전부 펼치므로 아무것도 하지 않는다.
+  const sec = document.querySelector<HTMLElement>('[data-voices]');
+  if (sec && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const items = [...sec.querySelectorAll<HTMLElement>('.voice')];
+    const now = sec.querySelector<HTMLElement>('[data-voices-now]')!;
+    const bar = sec.querySelector<HTMLElement>('[data-voices-bar]')!;
+    let cur = 0;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = sec.getBoundingClientRect();
+      const run = r.height - window.innerHeight;
+      const p = run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
+      const i = Math.min(items.length - 1, Math.floor(p * items.length));
+      bar.style.transform = `scaleX(${(i + 1) / items.length})`;
+      if (i === cur) return;
+      items[cur].classList.remove('is-on');
       items[i].classList.add('is-on');
-      dots[i].classList.add('is-on');
+      now.textContent = String(i + 1).padStart(2, '0');
+      cur = i;
     };
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !timer) timer = window.setInterval(() => show(i + 1), 4500);
-      if (!e.isIntersecting && timer) {
-        clearInterval(timer);
-        timer = undefined;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
       }
-    }).observe(box);
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 </script>
 
@@ -239,18 +248,14 @@ const faqs = [
     line-height: 1.6;
   }
 
-  /* ── 이런 것도 했어요 ── 큰 사진 1 + 작은 사진 2 */
+  /* ── 이런 것도 했어요 ── 같은 크기 세 칸. 그림은 작게, 글이 먼저 읽히게 */
   .scenes {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    grid-template-rows: auto auto;
-    gap: clamp(16px, 2vw, 28px);
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 2.4vw, 32px);
   }
   .scene {
     margin: 0;
-  }
-  .scene.is-lead {
-    grid-row: span 2;
   }
   .scene :global(img) {
     display: block;
@@ -260,17 +265,12 @@ const faqs = [
     object-fit: cover;
     border-radius: var(--r-lg);
   }
-  .scene.is-lead :global(img) {
-    aspect-ratio: auto;
-    height: calc(100% - 64px);
-    min-height: 320px;
-  }
   .scene figcaption {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    margin-top: var(--sp-3);
-    font-size: clamp(16px, 1.4vw, 18px);
+    margin-top: var(--sp-4);
+    font-size: clamp(16px, 1.3vw, 18px);
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text);
@@ -281,28 +281,38 @@ const faqs = [
     color: var(--sage-dark);
   }
 
-  /* ── 참여자들이 남긴 말 ── */
-  .voices {
-    padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 56px);
-    border-radius: var(--r-2xl);
-    background: var(--primary-bg);
+  /* ── 참여자들이 남긴 말 ── 좌우 꽉 찬 짙은 띠. 문장 수 × 55vh 만큼 스크롤하는 동안 화면에 붙어 있다 */
+  .voices-sec {
+    height: calc(var(--n) * 55vh + 100vh);
+    height: calc(var(--n) * 55svh + 100svh);
+    background: var(--pine);
+    color: var(--on-dark);
+  }
+  .voices-stick {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
   }
   .voices-label {
     font-size: var(--fs-sm);
     font-weight: 800;
-    color: var(--sage-dark);
+    color: var(--primary-light);
   }
   .voices-list {
     list-style: none;
-    margin: var(--sp-4) 0 0;
+    margin: var(--sp-6) 0 0;
     padding: 0;
     display: grid;
   }
-  /* 모든 문장을 한 칸에 겹쳐 두고, 켜진 것만 보인다 — 높이가 흔들리지 않는다 */
+  /* 모든 문장을 한 칸에 겹쳐 두고, 켜진 것만 보인다. 높이가 흔들리지 않는다 */
   .voice {
     grid-area: 1 / 1;
     opacity: 0;
-    translate: 0 8px;
+    translate: 0 24px;
     transition:
       opacity 0.5s var(--ease),
       translate 0.5s var(--ease);
@@ -313,43 +323,64 @@ const faqs = [
   }
   .voice blockquote {
     margin: 0;
-    font-size: clamp(22px, 2.8vw, 36px);
+    max-width: 18ch;
+    font-size: clamp(32px, 5.6vw, 76px);
     font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.035em;
+    line-height: 1.22;
+    letter-spacing: -0.045em;
     text-wrap: balance;
   }
   .voice-who {
     display: block;
-    margin-top: var(--sp-3);
-    font-size: var(--fs-sm);
-    color: var(--text-2);
-  }
-  .voices-dots {
-    display: flex;
-    gap: 6px;
     margin-top: var(--sp-5);
+    font-size: var(--fs-body);
+    color: color-mix(in srgb, var(--on-dark) 70%, transparent);
   }
-  .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--sage-dark) 25%, transparent);
-    transition: width 0.3s var(--ease), background 0.3s var(--ease);
+  .voices-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3) var(--sp-5);
+    margin-top: clamp(32px, 5vw, 64px);
   }
-  .dot.is-on {
-    width: 18px;
-    border-radius: 3px;
-    background: var(--sage-dark);
+  .voices-count {
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in srgb, var(--on-dark) 60%, transparent);
+  }
+  .voices-count b {
+    color: var(--on-dark);
+  }
+  .voices-bar {
+    position: relative;
+    width: clamp(80px, 14vw, 180px);
+    height: 2px;
+    background: color-mix(in srgb, var(--on-dark) 20%, transparent);
+    overflow: hidden;
+  }
+  .voices-bar span {
+    position: absolute;
+    inset: 0;
+    background: var(--primary-light);
+    transform: scaleX(calc(1 / var(--n)));
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
   }
   .voices-src {
-    margin-top: var(--sp-4);
     font-size: var(--fs-xs);
-    color: var(--text-3);
+    color: color-mix(in srgb, var(--on-dark) 50%, transparent);
   }
   @media (prefers-reduced-motion: reduce) {
+    .voices-sec {
+      height: auto;
+      padding-block: var(--section-y);
+    }
+    .voices-stick {
+      position: static;
+      height: auto;
+    }
     .voices-list {
-      gap: var(--sp-4);
+      gap: var(--sp-6);
     }
     .voice {
       grid-area: auto;
@@ -358,9 +389,11 @@ const faqs = [
       transition: none;
     }
     .voice blockquote {
-      font-size: clamp(18px, 2vw, 22px);
+      max-width: none;
+      font-size: clamp(22px, 2.6vw, 32px);
     }
-    .voices-dots {
+    .voices-count,
+    .voices-bar {
       display: none;
     }
   }
@@ -379,14 +412,6 @@ const faqs = [
     .hero-grid,
     .scenes {
       grid-template-columns: 1fr;
-    }
-    .scene.is-lead {
-      grid-row: auto;
-    }
-    .scene.is-lead :global(img) {
-      aspect-ratio: 16 / 10;
-      height: auto;
-      min-height: 0;
     }
   }
   @media (max-width: 640px) {
