@@ -335,7 +335,7 @@ export const homeLoops = {
   windowsillPoster: loopWindowsillPoster,
 };
 
-// ── 오브젝트 컷 (/program · /business) ─────────────────────
+// ── 오브젝트 컷 (/app · /program) ─────────────────────
 // 단색 종이 배경 + 중심 오브젝트 하나. 사람·장면 대신 물건으로 생활을 말한다.
 import progCgmArm from '../assets/program/cgm-arm.jpg';
 import progMealTray from '../assets/program/meal-tray.jpg';
@@ -379,4 +379,18 @@ export const programImages = {
 
 // 페이지 사진은 사이트 전체에서 한 번씩만 쓴다 (블로그 표지는 예외).
 // 홈: cgmArm·mealTray·sneakers(히어로) / sensorPhone·doorHooks·breakfast·familyMugs / bed·waterApple·notebook·clock
-// /program: cgmKit·noodles·walkKit·fruit·tape  /about: familyShoes  /business: desk
+// /app: cgmKit·noodles·walkKit·fruit·tape  /about: familyShoes  /program: programPhotos 전부 (desk 는 지금 안 씀)
+
+// ── 프로그램 운영 현장 사진 (/program) ─────────────────────
+// 실제 운영 사진이라 참여자 얼굴은 흐리게 처리한 판본만 둔다. 강사(글루메이트 구성원)만 그대로.
+import eduSensorDemo from '../assets/business/edu-sensor-demo.jpg';
+import eduHandsOn from '../assets/business/edu-hands-on.jpg';
+import citizenMeal from '../assets/business/citizen-meal.jpg';
+import citizenCafe from '../assets/business/citizen-cafe.jpg';
+
+export const programPhotos = {
+  sensorDemo: eduSensorDemo, // 강사가 팔에 센서 붙일 자리를 보여 주고 참여자가 따라 하는 장면 (2026.11.21 장대동)
+  handsOn: eduHandsOn, // 테이블에서 한 분씩 센서 부착을 돕는 장면
+  citizenMeal: citizenMeal, // 지역 식당에서 함께 식사하는 시민 프로그램
+  citizenCafe: citizenCafe, // 카페에서 손 들고 이야기 나누는 시민 프로그램
+};

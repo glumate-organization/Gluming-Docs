@@ -1,280 +1,388 @@
 ---
 import { Image } from 'astro:assets';
-import Credentials from '../components/Credentials.astro';
+import Button from '../components/Button.astro';
 import Faq from '../components/Faq.astro';
-import FeatureTiles from '../components/FeatureTiles.astro';
 import Layout from '../layouts/Layout.astro';
 import ScrollTour from '../components/ScrollTour.astro';
 import SectionHead from '../components/SectionHead.astro';
-import StoreButtons from '../components/StoreButtons.astro';
-import { programImages, screens } from '../lib/assets';
+import { programPhotos, screens } from '../lib/assets';
 import { contactEmail } from '../lib/links';
-import { mobileAppSchema } from '../lib/seo';
+import { news, outcomes, showOutcomes } from '../lib/trust';
 
-const title = '글루밍 프로그램 | 혈당 흐름으로 시작하는 다이어트·건강관리';
+// 혈당 관리 프로그램 도입 — 보건소·지자체·기업·단체가 글루메이트에 맡기는 운영형 프로그램(교육 포함).
+// 내용은 대전광역시 제안서(2026.11)를 웹에 맞게 옮겼다. 비용·설문 수치·의학 통계는 싣지 않는다.
+const inquiryMail = `mailto:${contactEmail}?subject=${encodeURIComponent('글루밍 혈당 관리 프로그램 도입 문의')}`;
+const jangdae = news.find((n) => n.title.includes('장대 웰니스'));
+
+const title = '혈당 관리 프로그램 도입 | 교육부터 결과 리포트까지, 글루밍';
 const description =
-  '굶지 않고, 참지 않고. 연구로 알려진 혈당의 원리를 매일의 식사·걷기로 옮긴 글루밍의 다이어트·건강관리 프로그램을 소개해요.';
+  '보건소·지자체·기업·단체를 위한 글루밍 혈당 관리 프로그램. 2주 체험과 8주 관리 두 가지 트랙으로, 센서와 앱 제공부터 혈당관리 교육·상담, 결과 리포트까지 글루메이트가 함께 운영해요.';
 
-// 원리 — 숫자 없이 방향만. 출처는 아래 sources 줄에 모아 단다.
-const principles = [
+// 두 가지 트랙 — 제안서 18쪽. 비용은 상담 후 안내.
+const tracks = [
   {
-    title: '같은 한 끼도, 몸마다 다르게 답해요',
-    desc: '같은 음식을 먹어도 식후 혈당이 오르내리는 모양은 사람마다 다르다는 연구가 있어요. 그래서 남의 식단표보다 내 몸의 흐름을 먼저 보는 게 중요해요.',
+    no: '트랙 1',
+    name: '2주 체험 프로그램',
+    lead: '내 혈당이 무엇에 어떻게 답하는지, 처음 확인해 보는 2주예요.',
+    items: ['센서 1회 착용 (최대 15일)', '혈당관리 교육, 2주 동안 상담', '참여자별 결과 리포트'],
+    weeks: [{ label: '1~2주', kind: 'use' }],
   },
   {
-    title: '무엇을 먼저 먹느냐도 흐름을 바꿔요',
-    desc: '채소와 단백질을 먼저, 탄수화물을 나중에 먹으면 식후 혈당 흐름이 달라질 수 있다는 연구가 있어요. 메뉴를 끊는 대신 순서를 바꿔 보는 거예요.',
-  },
-  {
-    title: '먹은 뒤의 짧은 걸음이 도움이 돼요',
-    desc: '식사 뒤 가볍게 걷는 습관이 식후 혈당 흐름을 완만하게 하는 데 도움이 된다는 연구들이 있어요. 거창한 운동보다 문 앞 10분부터예요.',
+    no: '트랙 2',
+    name: '8주 관리 프로그램',
+    lead: '알게 된 것을 생활에서 실천하고, 다시 재서 처음과 비교해요.',
+    items: ['센서 2회 착용 (1~2주, 7~8주)', '혈당관리 교육, 8주 동안 상담', '혈당·허리둘레 전후 비교 리포트'],
+    weeks: [
+      { label: '1~2주', kind: 'use' },
+      { label: '3~6주 생활 속 관리', kind: 'life' },
+      { label: '7~8주', kind: 'use' },
+    ],
   },
 ];
 
-const sources = [
-  { label: 'Zeevi D, et al. Cell, 2015', url: 'https://doi.org/10.1016/j.cell.2015.11.001' },
-  { label: 'Shukla AP, et al. Diabetes Care, 2015', url: 'https://doi.org/10.2337/dc15-0429' },
-  { label: 'Reynolds AN, et al. Diabetologia, 2016', url: 'https://doi.org/10.1007/s00125-016-4085-2' },
-  { label: 'Buffey AJ, et al. Sports Medicine, 2022', url: 'https://doi.org/10.1007/s40279-022-01649-4' },
+// 진행 과정 (8주 기준) — 글루메이트가 하는 일과 기관이 하는 일을 나눠 적는다.
+const process = [
+  { when: '준비', title: '참여자 모집', desc: '안내 자료와 신청 접수를 맡아요.', org: '대상·인원·일정 확정, 대상자 선정' },
+  { when: '1~2주', title: '센서 착용과 교육', desc: '혈당관리 교육, 센서 부착 지원, 허리둘레 1차 측정과 1차 설문.' },
+  { when: '3~6주', title: '생활 속 관리', desc: '교육에서 배운 대로 식사와 운동 습관을 실천하고, 궁금한 건 바로 상담해요.' },
+  { when: '7~8주', title: '다시 재 보기', desc: '센서를 한 번 더 착용하고, 허리둘레 2차 측정과 2차 설문으로 처음과 견줘요.' },
+  { when: '마무리', title: '결과 리포트 전달', desc: '참여자별 리포트와 운영 성과를 정리해 전달해요.', org: '우수 참여자 시상, 사후관리 연계' },
 ];
 
-// 프로그램 흐름 — 스크롤하면 단계가 차례로 켜지고 오른쪽 폰 화면이 바뀐다 (ScrollTour, /business와 같은 방식).
-const steps = [
+// 이렇게 교육해요 — 현장에서 실제로 하는 일만.
+const teach = [
+  { title: '30분 혈당관리 교육', desc: '혈당이 무엇에 어떻게 반응하는지, 기본 지식을 정리한 자료로 함께 봐요.' },
+  { title: '센서 부착은 옆에서 같이', desc: '연속혈당측정기를 처음 써 보는 분이 많아요. 붙일 자리를 먼저 보여 드리고, 한 분씩 부착을 도와요.' },
+  { title: '앱 설치와 첫 기록까지', desc: '센서 연동, 첫 끼 사진 기록까지 그 자리에서 마치고 돌아가요.' },
+  { title: '기간 내내 상담', desc: '착용 중 생기는 궁금증과 문의는 프로그램이 끝날 때까지 답해 드려요.' },
+];
+
+// 참여자가 받는 것 — 스크롤하면 오른쪽 폰 화면이 바뀐다.
+const tour = [
   {
-    label: '재기',
-    title: '센서를 붙이면, 하루가 곡선으로 이어져요',
-    desc: 'CGM 센서를 연동하면 혈당이 하루 곡선으로 자동으로 이어지고, 언제 먹었는지도 곡선 위에 띠로 표시돼요. 손끝을 찌르지 않아도 지금 내 몸의 리듬을 볼 수 있어요.',
-    img: screens.record,
-    alt: '하루 기록 화면. 주간 날짜 아래 하루 혈당 곡선과 최저 84, 최고 142, 식사 시간대 띠가 보인다.',
+    label: '센서와 앱',
+    title: '손끝을 찌르지 않고, 하루가 곡선으로',
+    desc: '팔에 붙인 센서가 5분마다 혈당을 재고, 글루밍 앱이 하루 곡선으로 이어 보여 줘요. 걸음도 저절로 쌓여요.',
+    points: ['CGM 센서 값 자동 연동', '걸음 수 자동 기록', '지금 혈당과 오늘의 점수'],
+    img: screens.home,
+    alt: '글루밍 홈 화면. 보미가 쉬고 있다는 말풍선과 지금 혈당 129mg/dL, 오늘 혈당 흐름 곡선이 보인다.',
   },
   {
     label: '미리 보기',
     title: '먹기 전에, 흐름을 미리 그려 봐요',
-    desc: '혈당실험소에 먹으려는 음식을 담으면 지금 혈당에서 출발한 예상 흐름을 보여 드려요. 고르는 건 언제나 나예요.',
+    desc: '혈당실험소에 먹으려는 음식을 담으면 예상 흐름을 보여 드려요. 교육에서 배운 걸 매 끼니 직접 확인해요.',
+    points: ['먹기 전 예상 흐름', '끼니 사진 아래 식후 2시간 흐름', '운동별 30분 뒤 흐름 비교'],
     img: screens.labResult,
-    alt: '혈당실험소 예측 결과 화면. 담은 음식을 먹었을 때의 예상 혈당 변화 곡선과 예상 상승폭 +10이 보인다.',
+    alt: '혈당실험소 예측 결과 화면. 담은 음식을 먹었을 때의 예상 혈당 변화 곡선이 보인다.',
   },
   {
-    label: '남기기',
-    title: '사진 한 장으로 한 끼를 남겨요',
-    desc: '끼니 사진을 남기면 먹고 난 2시간 흐름이 사진 바로 아래 붙어요. 기록이 숙제가 되지 않아야 오래 가니까요.',
-    img: screens.mealDetail,
-    alt: '식후 혈당 상세 화면. 닭볶음탕과 콩밥 사진 아래 먹은 뒤 2시간 혈당 +57mg/dL 곡선이 있다.',
-  },
-  {
-    label: '움직이기',
-    title: '먹은 뒤엔, 가볍게 움직여요',
-    desc: '가벼운 산책, 스쿼트, 러닝 뒤 30분 흐름을 나란히 견줘 보고, 마음에 드는 걸 바로 해 봐요. 걸음 수는 자동으로 들어와요.',
-    img: screens.exercise,
-    alt: '어떤 운동을 해볼까요 화면. 운동별 30분 뒤 예상 변화를 곡선으로 비교하고 가벼운 산책을 맞춤 추천한다.',
-  },
-  {
-    label: '돌아보기',
-    title: '쌓인 기록으로, 나에게 맞는 방법을 찾아요',
-    desc: '식사 리포트에서 어떤 끼니가 얼마나 올랐는지 순서대로 돌아봐요. 정답은 남의 식단이 아니라 내 기록에 있어요.',
-    img: screens.reportMeal,
-    alt: '식사 리포트 화면. 최근 7일 혈당이 많이 오른 끼니 순위와 자주 먹은 음식이 보인다.',
-  },
-  {
-    label: '함께하기',
-    title: '혼자가 아니라, 함께 해요',
-    desc: '가족이나 친구를 메이트로 묶으면 서로의 오늘을 캐릭터 표정으로 먼저 알고, 응원하기 한 번으로 마음을 보내요.',
+    label: '함께',
+    title: '같이 하는 사람이 있어서, 이어져요',
+    desc: '참여자끼리 메이트로 묶으면 서로의 오늘을 글루밍즈 표정으로 먼저 알고, 응원을 주고받아요.',
+    points: ['메이트끼리 오늘 컨디션 확인', '응원하기 한 번으로 마음 보내기', '매일 미션과 포인트'],
     img: screens.mate,
-    alt: '메이트 화면. 그룹에 있는 3명의 캐릭터 상태와 응원하기 버튼이 보인다.',
+    alt: '메이트 목록 화면. 함께하는 메이트들의 오늘 컨디션과 응원하기 버튼이 카드로 나열돼 있다.',
+  },
+  {
+    label: '리포트',
+    title: '끝나면, 한 분 한 분께 결과 리포트',
+    desc: '혈당 흐름과 많이 오른 끼니, 나에게 맞는 식습관과 관리 방법을 리포트로 정리해 드려요. 8주 트랙은 처음과 끝을 나란히 견줘요.',
+    points: ['평균 혈당 · 변동성 · 안정 범위 시간', '혈당을 많이 올린 끼니', '8주 트랙: 혈당·허리둘레 전후 비교'],
+    img: screens.reportGlucose,
+    alt: '혈당 리포트 화면. 평균 혈당, 출렁임, 안정 범위, 하루 평균 흐름 곡선이 정리돼 있다.',
   },
 ];
 
-// 오래 가는 변화 — 의학적 효과가 아니라 생활의 변화로만 말한다. 큰 컷 1 + 작은 컷 2.
-const changes = [
-  {
-    img: programImages.walkKit,
-    alt: '저녁빛 드는 나무 벤치 위에 개어 둔 세이지색 바람막이, 흰 물병, 열쇠 꾸러미.',
-    kicker: '걷는 습관',
-    title: '식후 10분, 걷는 일이 하루의 리듬이 돼요',
-    desc: '운동을 결심하는 대신, 밥 먹고 신발을 신는 일부터. 매일 쌓인 걸음이 내 흐름에 어떻게 닿는지 글루밍이 보여드려요.',
-  },
-  {
-    img: programImages.fruit,
-    alt: '도자기 그릇에 담긴 사과 하나, 포도 한 송이, 귤 하나.',
-    kicker: '식사 리듬',
-    title: '끊는 식단 대신, 고르는 식사',
-    desc: '참고 굶는 다이어트는 오래가기 어려워요. 순서와 양을 고르는 작은 선택이 쌓여요.',
-  },
-  {
-    img: programImages.tape,
-    alt: '둥글게 감긴 크림색 줄자.',
-    kicker: '내 몸 이해하기',
-    title: '숫자는 천천히, 습관은 오늘부터',
-    desc: '체중계 숫자보다 먼저 내 몸이 무엇에 어떻게 답하는지 알게 돼요. 그게 오래 가는 변화의 시작이에요.',
-  },
-];
+// 시민과 함께한 프로그램 — 참여자 소감은 설문 자유 응답에서 그대로 옮긴 말만.
+const voices = ['건강할 거라 생각한 음식이 혈당을 많이 올렸어요', '음식을 고를 때 혈당 변화를 생각하게 됐어요', '가족이나 주변 사람과 건강 이야기를 했어요'];
+
+const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
 const faqs = [
   {
-    q: '누구에게 맞는 프로그램인가요?',
-    a: '<p>식단·체중 관리를 혈당 흐름으로 시작해 보고 싶은 분, 건강검진에서 혈당 이야기를 들은 분, 임신 중 혈당을 살피고 계신 분께 맞춰 만들었어요. 임신 중이시라면 담당 의료진의 안내를 먼저 따라 주세요.</p><p>1형 당뇨는 대상이 아니에요. 약을 드시고 있다면 식단이나 운동을 바꾸기 전에 담당 의료진과 먼저 상의해 주세요.</p>',
+    q: '어떤 곳에서 도입할 수 있나요?',
+    a: '<p>보건소·시청·구청 같은 지자체, 기업, 상인회나 단체처럼 여러 사람이 함께 참여하는 곳이라면 어디든 괜찮아요. 대상과 인원, 일정을 듣고 2주 체험과 8주 관리 중 맞는 트랙을 같이 골라요.</p>',
   },
   {
-    q: '다이어트에 왜 혈당을 보나요?',
-    a: '<p>식후 혈당 흐름은 무엇을, 어떤 순서로 먹었는지, 먹고 나서 움직였는지에 따라 달라져요. 그 흐름을 눈으로 보면 막연히 참는 대신 내 몸에 맞는 선택을 찾기 쉬워져요.</p><p>글루밍은 습관을 돕는 도구이고, 특정한 체중 변화를 약속하지는 않아요.</p>',
+    q: '연속혈당측정기를 처음 써 보는 분이 많아도 괜찮을까요?',
+    a: '<p>네. 지금까지 함께한 참여자도 대부분 처음이었어요. 첫 교육 때 붙일 자리를 보여 드리고 한 분씩 부착을 도와 드려요. 착용 중 문의는 프로그램 기간 내내 받아요.</p>',
   },
   {
-    q: 'CGM 센서는 불편하지 않나요?',
-    a: '<p>동전만 한 센서를 팔 뒤쪽에 붙여 사용해요. 붙였을 때의 느낌은 사람마다 달라서, 처음에는 제품 안내를 따라 천천히 붙여 주세요. 센서 관련 문의는 <a href="mailto:' + contactEmail + '">' + contactEmail + '</a>로 메일을 보내 주시면 빠르게 답해 드릴게요.</p>',
+    q: '누가 참여하면 좋을까요?',
+    a: '<p>건강검진에서 혈당 이야기를 들었거나, 혈당 관리를 시작해 보고 싶은 성인에게 맞춰 만들었어요. 1형 당뇨는 대상이 아니에요. 약을 드시고 있다면 식단이나 운동을 바꾸기 전에 담당 의료진과 먼저 상의해 주세요.</p>',
   },
   {
-    q: '어떻게 시작하나요?',
-    a: '<p>앱을 내려받고, 센서를 연동하고, 첫 끼를 찰칵 찍으면 시작이에요. 며칠만 쌓여도 내 흐름이 조금씩 보이기 시작해요.</p>',
+    q: '기관에는 무엇을 전달하나요?',
+    a: '<p>참여 현황과 운영 성과를 정리해 전달해요. 참여자 개인 리포트를 어디까지 공유할지는 시작 전에 참여자 동의를 받아 함께 정해요.</p>',
   },
   {
     q: '의료 서비스인가요?',
     a: '<p>아니요. 글루밍은 생활습관 관리를 돕는 웰니스 서비스예요. 건강 관련 판단은 전문가와 상의해 주세요. 앱에서 쓰는 기준과 출처는 <a href="/medical">의료 정보 기준·출처</a>에 정리해 두었어요.</p>',
   },
+  {
+    q: '비용과 절차가 궁금해요.',
+    a: '<p><a href="' + inquiryMail + '">' + contactEmail + '</a>로 대상, 인원, 원하시는 일정을 적어 메일을 보내 주세요. 상담 후 트랙과 인원에 맞춰 견적을 안내해 드려요.</p>',
+  },
 ];
 ---
 
-<Layout title={title} description={description} jsonLd={[mobileAppSchema()]}>
-  <!-- 1. HERO — 문구 + 오브젝트 컷 -->
+<Layout title={title} description={description}>
+  <!-- 1. HERO -->
   <section class="section hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">글루밍 프로그램</span>
-        <h1 class="hero-title">굶지 않고, 참지 않고<br />혈당 흐름으로 시작하는 건강관리</h1>
+        <span class="eyebrow">혈당 관리 프로그램 도입</span>
+        <h1 class="hero-title">모집부터 교육, 결과 리포트까지<br />함께 운영해요</h1>
         <p class="hero-lead">
-          글루밍은 연구로 알려진 혈당의 원리를 매일의 식사와 걸음으로 옮긴
-          다이어트·건강관리 프로그램이에요. 무엇을 끊을지보다, 내 몸이 어떻게 답하는지부터 살펴봐요.
+          글루메이트는 연속혈당측정기 센서와 글루밍 앱을 드리는 데서 끝나지 않아요.
+          <strong>직접 찾아가 교육하고, 센서 부착을 돕고, 기간 내내 상담</strong>하며 참여자 한 분 한 분께
+          결과 리포트를 드려요.
         </p>
         <div class="hero-actions">
-          <StoreButtons size="lg" />
+          <Button href={inquiryMail} size="lg">도입 문의 메일 보내기</Button>
+          <Button href="/app" variant="ghost" size="lg">앱 먼저 둘러보기 →</Button>
         </div>
       </div>
       <figure class="hero-figure">
         <Image
-          src={programImages.cgmKit}
-          alt="크림색 종이 위에 놓인 작고 둥근 연속혈당측정 센서와 흰색 부착기, 접힌 설명서."
+          src={programPhotos.sensorDemo}
+          alt="교육실에서 강사가 자기 팔 뒤쪽에 센서 붙일 자리를 짚어 보이고, 테이블에 앉은 참여자들이 같은 자세로 따라 하고 있다."
           widths={[640, 960, 1400]}
           sizes="(max-width: 900px) 100vw, 55vw"
           loading="eager"
         />
+        <figcaption>센서 부착 교육 · 2026년 11월, 대전 장대동</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 2. 왜 혈당인가 -->
-  <section class="section why">
+  <!-- 2. 두 가지 트랙 -->
+  <section class="section tracks-sec">
     <div class="container">
-      <SectionHead eyebrow="왜 혈당부터" variant="split">
-        다이어트, 왜 혈당부터일까요?
+      <SectionHead eyebrow="프로그램" variant="split">
+        두 가지 트랙으로 운영해요
         <Fragment slot="sub">
-          먹고, 움직이고, 쉬는 일은 모두 혈당 흐름에 고스란히 남아요.<br />
-          그 흐름을 보면 <strong>막연한 절제 대신 내 몸에 맞는 선택</strong>이 보여요.
+          가볍게 확인해 보는 2주, 습관까지 이어 가는 8주.<br />
+          대상과 일정에 맞춰 고르시면 돼요.
         </Fragment>
       </SectionHead>
 
-      <div class="why-grid">
-        <figure class="why-figure reveal">
-          <Image
-            src={programImages.noodles}
-            alt="위에서 내려다본 애호박 칼국수 한 그릇과 김치 한 접시, 수저."
-            widths={[600, 1000]}
-            sizes="(max-width: 900px) 100vw, 45vw"
-            loading="lazy"
-          />
-        </figure>
-        <ol class="why-list">
+      <div class="tracks">
+        {
+          tracks.map((t) => (
+            <article class="track">
+              <p class="track-no">{t.no}</p>
+              <h3 class="track-name">{t.name}</h3>
+              <p class="track-lead">{t.lead}</p>
+              <ol class="track-bar" aria-label={`${t.name} 일정`}>
+                {t.weeks.map((w) => (
+                  <li class:list={['bar', `is-${w.kind}`]}>{w.label}</li>
+                ))}
+              </ol>
+              <ul class="track-items">
+                {t.items.map((it) => (
+                  <li>{it}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <p class="tracks-note">
+        두 트랙 모두 우수 참여자 시상과 종료 후 사후관리 연계는 기관과 함께 정해요. 비용은 인원과 일정에 맞춰 상담 후 안내해 드려요.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. 진행 과정 -->
+  <section class="section process">
+    <div class="container">
+      <SectionHead eyebrow="진행 과정">
+        8주는 이렇게 흘러가요
+        <Fragment slot="sub">2주 체험은 준비 → 1~2주 → 마무리로 진행돼요. 상담은 첫 주부터 마지막 주까지 이어져요.</Fragment>
+      </SectionHead>
+      <ol class="flow">
+        {
+          process.map((p, i) => (
+            <li class="flow-step" style={`--i:${i}`}>
+              <span class="flow-dot">{String(i + 1).padStart(2, '0')}</span>
+              <p class="flow-en">{p.when}</p>
+              <h3>{p.title}</h3>
+              <p class="flow-desc">{p.desc}</p>
+              {p.org && (
+                <p class="flow-org">
+                  <span>기관</span>
+                  {p.org}
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. 이렇게 교육해요 -->
+  <section class="section teach-sec">
+    <div class="container teach-grid">
+      <figure class="teach-figure">
+        <Image
+          src={programPhotos.handsOn}
+          alt="교육실 테이블에서 강사가 몸을 숙여 참여자의 센서 부착을 돕고 있다. 테이블 위에 센서 상자와 바구니가 놓여 있다."
+          widths={[600, 1000, 1400]}
+          sizes="(max-width: 900px) 100vw, 50vw"
+          loading="lazy"
+        />
+        <figcaption>한 분씩 센서 부착을 돕는 모습</figcaption>
+      </figure>
+      <div class="teach-copy">
+        <SectionHead eyebrow="교육">
+          이렇게 교육해요
+          <Fragment slot="sub">센서를 나눠 드리고 끝내지 않아요. 첫날 직접 만나서 같이 시작해요.</Fragment>
+        </SectionHead>
+        <ol class="teach-list">
           {
-            principles.map((p, i) => (
-              <li class="why-item reveal">
-                <span class="cell-index">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{p.title}</h3>
-                <p>{p.desc}</p>
+            teach.map((t) => (
+              <li>
+                <h3>{t.title}</h3>
+                <p>{t.desc}</p>
               </li>
             ))
           }
         </ol>
       </div>
-      <p class="sources">
-        참고한 연구 ·{' '}
-        {
-          sources.map((s, i) => (
-            <>
-              {i > 0 && ' · '}
-              <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
-            </>
-          ))
-        }
-      </p>
     </div>
   </section>
 
-  <!-- 3. 프로그램 흐름 -->
-  <section class="section steps">
+  <!-- 5. 참여자가 받는 것 -->
+  <section class="section tour-sec">
     <div class="container">
-      <SectionHead eyebrow="프로그램 흐름">
-        글루밍 프로그램은 이렇게 흘러가요
-        <Fragment slot="sub">센서를 붙인 첫날부터 리포트를 받기까지, 실제 앱 화면 순서대로 보여 드릴게요.</Fragment>
-      </SectionHead>
-
-      <ScrollTour items={steps} />
-    </div>
-  </section>
-
-  <!-- 4. 오래 가는 변화 -->
-  <section class="section changes">
-    <div class="container">
-      <SectionHead eyebrow="생활의 변화" variant="split">
-        오래 가는 변화는, 생활에서 시작돼요
+      <SectionHead eyebrow="관리" variant="split">
+        교육이 끝난 뒤에도<br />매일 이어지게
         <Fragment slot="sub">
-          짧게 참고 다시 돌아오는 대신,<br />매일 하는 작은 일을 조금씩 바꿔요.
+          배운 것을 <strong>원래 하던 식사와 걸음</strong> 위에서 확인해요.<br />
+          글루밍 앱이 프로그램 기간 내내 곁에 있어요.
         </Fragment>
       </SectionHead>
 
-      <div class="change-grid">
-        {
-          changes.map((c, i) => (
-            <article class:list={['change', 'reveal', { 'is-lead': i === 0 }]}>
-              <div class="change-img">
-                <Image
-                  src={c.img}
-                  alt={c.alt}
-                  widths={i === 0 ? [640, 1200] : [400, 800]}
-                  sizes={i === 0 ? '(max-width: 900px) 100vw, 58vw' : '(max-width: 900px) 100vw, 38vw'}
-                  loading="lazy"
-                />
-              </div>
-              <p class="change-kicker">{c.kicker}</p>
-              <h3>{c.title}</h3>
-              <p class="change-desc">{c.desc}</p>
-            </article>
-          ))
-        }
-      </div>
+      <ScrollTour items={tour} />
     </div>
   </section>
 
-  <!-- 5. 신뢰 -->
-  <section class="section trust">
+  <!-- 6. 시민과 함께 -->
+  <section class="section citizen-sec">
     <div class="container">
-      <Credentials />
-      <p class="trust-more">
-        앱에서 쓰는 혈당 기준과 출처는 <a href="/medical">의료 정보 기준·출처</a>에 공개해 두었어요.
-      </p>
+      <SectionHead eyebrow="운영 사례" variant="split">
+        시민과 함께 소통하며<br />진행한 프로그램
+        <Fragment slot="sub">
+          대전광역시와 함께한 장대 웰니스 메이커스에서 시민·점주 혈당 체험 프로그램을 운영했고,
+          대상(대전광역시장상)을 받았어요.
+        </Fragment>
+      </SectionHead>
+
+      <div class="citizen-photos">
+        <figure>
+          <Image
+            src={programPhotos.citizenCafe}
+            alt="동네 카페에서 진행자가 종이를 들고 이야기하고, 테이블에 앉은 시민들이 손을 들어 답하고 있다."
+            widths={[600, 1000, 1400]}
+            sizes="(max-width: 760px) 100vw, 50vw"
+            loading="lazy"
+          />
+          <figcaption>센서를 붙여 본 경험과 식습관을 서로 이야기해요</figcaption>
+        </figure>
+        <figure>
+          <Image
+            src={programPhotos.citizenMeal}
+            alt="지역 식당에서 참여자들이 한 테이블에 모여 닭볶음탕과 찌개, 반찬을 함께 먹고 있다."
+            widths={[600, 1000, 1400]}
+            sizes="(max-width: 760px) 100vw, 50vw"
+            loading="lazy"
+          />
+          <figcaption>지역 식당에서 같은 음식을 먹고, 30분 뒤 내 혈당을 맞혀 봐요</figcaption>
+        </figure>
+      </div>
+
+      <div class="cases">
+        <div class="case">
+          <p class="case-tag">시민 대상</p>
+          <h3>대전 시민 혈당 체험 프로그램</h3>
+          <p>2026년 10월 31일부터 2주 동안, 혈당 관리가 필요한 시민 6명이 참여해 모두 끝까지 함께했어요.</p>
+        </div>
+        <div class="case">
+          <p class="case-tag">점주 대상</p>
+          <h3>장대동 골목형상점가 점주 프로그램</h3>
+          <p>2026년 11월 21일 시작해 지금 운영 중이에요. 패션상가 점주분들께 혈당관리 교육과 센서 부착을 지원해요.</p>
+        </div>
+        <div class="case">
+          <p class="case-tag">함께하는 게임</p>
+          <h3>'내 혈당 맞히기'</h3>
+          <p>같은 음식을 먹고 30분 뒤 혈당을 예상한 다음, 센서로 실제 값을 확인해요. 같은 음식도 사람마다 다르게 오른다는 걸 직접 봐요.</p>
+        </div>
+      </div>
+
+      <figure class="voices">
+        <figcaption>참여자들이 남긴 말</figcaption>
+        <ul>
+          {voices.map((v) => <li>“{v}”</li>)}
+        </ul>
+      </figure>
+      {
+        jangdae?.url && (
+          <p class="citizen-more">
+            <a href={jangdae.url} target="_blank" rel="noopener">장대 웰니스 메이커스 이야기 읽기 ↗</a>
+          </p>
+        )
+      }
     </div>
   </section>
 
-  <!-- 6. FAQ -->
+  <!-- 7. 프로그램 성과 — outcomes.verified 전에는 개발 서버에서만 렌더 -->
+  {
+    showOutcomes && (
+      <section class="section results">
+        <div class="container">
+          <SectionHead eyebrow="결과" variant="split">
+            {outcomes.program}
+            <Fragment slot="sub">참여자의 프로그램 전후 변화예요.</Fragment>
+          </SectionHead>
+          {!outcomes.verified && (
+            <p class="dev-flag" role="note">
+              개발 화면 전용 · 임시값이에요. src/lib/trust.ts 에서 실제 값을 넣고 verified 를 true 로 바꾸면 공개돼요.
+            </p>
+          )}
+          <dl class="result-grid">
+            {outcomes.items.map((it) => (
+              <div class="result reveal">
+                <dt>{it.label}</dt>
+                <dd>
+                  <span class="r-before">
+                    {fmt(it.before)}
+                    <small>{it.unit}</small>
+                  </span>
+                  <span class="r-arrow" aria-label="에서">→</span>
+                  <span class="r-after">
+                    {fmt(it.after)}
+                    <small>{it.unit}</small>
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p class="result-note">{outcomes.note}</p>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 8. FAQ + 문의 한 줄 -->
   <section class="section faq-sec">
     <div class="container">
       <SectionHead>자주 묻는 질문</SectionHead>
       <Faq items={faqs} />
-    </div>
-  </section>
-
-  <!-- 7. 더 궁금한 것 — 큰 CTA 밴드 대신 기능 페이지로 잇는다 -->
-  <section class="section more">
-    <div class="container">
-      <h2 class="more-title">단계별로 더 자세히 보고 싶다면</h2>
-      <FeatureTiles slugs={['meal-sim', 'after-meal', 'move']} variant="row" />
+      <p class="contact-line">
+        도입 문의는 <a href={inquiryMail}>{contactEmail}</a>로 보내 주세요. 대상·인원·원하시는 일정을 적어 주시면 맞춰서 안내해 드릴게요.
+      </p>
     </div>
   </section>
 </Layout>
@@ -283,6 +391,7 @@ const faqs = [
   /* ── HERO ── */
   .hero {
     padding-top: clamp(48px, 7vw, 96px);
+    padding-bottom: clamp(40px, 5vw, 64px);
   }
   .hero-grid {
     display: grid;
@@ -309,152 +418,503 @@ const faqs = [
   }
   .hero-actions {
     margin-top: var(--sp-7);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    align-items: center;
   }
-  .hero-figure,
-  .why-figure,
-  .change-img {
+  .hero-figure {
     margin: 0;
+    aspect-ratio: 3 / 2;
     border-radius: var(--r-lg);
     overflow: hidden;
     background: var(--card-soft);
   }
-  .hero-figure :global(img),
-  .why-figure :global(img),
-  .change-img :global(img) {
+  .hero-figure :global(img) {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
+
   .hero-figure {
-    aspect-ratio: 3 / 2;
+    position: relative;
+  }
+  figcaption {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+  }
+  .hero-figure figcaption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    margin: 0;
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--text-2);
   }
 
-  /* ── WHY ── 사진 한 장 + 번호 목록 */
-  .why-grid {
+  /* ── 두 가지 트랙 ── */
+  .tracks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(16px, 2vw, 24px);
+  }
+  .track {
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border-light);
+    background: var(--surface);
+  }
+  .track:last-child {
+    background: var(--primary-bg);
+    border-color: transparent;
+  }
+  .track-no {
+    font-size: var(--fs-sm);
+    font-weight: 800;
+    color: var(--sage-dark);
+  }
+  .track-name {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-h3);
+    letter-spacing: -0.03em;
+  }
+  .track-lead {
+    margin-top: var(--sp-3);
+    color: var(--text-2);
+    line-height: 1.7;
+  }
+  /* 기간 막대 — 8주 기준 폭으로 그려서 두 트랙의 길이 차이가 보이게 */
+  .track-bar {
+    list-style: none;
+    margin: var(--sp-5) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 2fr 4fr 2fr;
+    gap: 4px;
+  }
+  .bar {
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar.is-use {
+    background: var(--sage);
+    color: #fff;
+  }
+  .bar.is-life {
+    background: color-mix(in srgb, var(--sage) 22%, var(--surface));
+    color: var(--sage-dark);
+  }
+  .track-items {
+    list-style: none;
+    margin: var(--sp-5) 0 0;
+    padding: var(--sp-4) 0 0;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    gap: var(--sp-2);
+  }
+  .track-items li {
+    position: relative;
+    padding-left: 22px;
+    font-weight: 600;
+  }
+  .track-items li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.55em;
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--sage-dark);
+    border-bottom: 2px solid var(--sage-dark);
+    transform: rotate(-45deg);
+  }
+  .tracks-note {
+    margin-top: var(--sp-4);
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+  }
+
+  .flow-org {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-xs);
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+  .flow-org span {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 1px 7px;
+    border-radius: var(--r-pill);
+    background: var(--card-soft);
+    font-weight: 700;
+    color: var(--text-2);
+  }
+
+  /* ── 교육 ── */
+  .teach-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(32px, 5vw, 72px);
-    align-items: start;
+    align-items: center;
   }
-  .why-figure {
-    aspect-ratio: 3 / 2;
-    position: sticky;
-    top: calc(var(--nav-h-min) + 24px);
+  .teach-figure {
+    margin: 0;
   }
-  .why-list {
+  .teach-figure :global(img),
+  .citizen-photos :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-lg);
+  }
+  .teach-list {
+    list-style: none;
+    margin: var(--sp-6) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--text);
+  }
+  .teach-list li {
+    padding: var(--sp-4) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .teach-list h3 {
+    font-size: var(--fs-h4);
+    letter-spacing: -0.02em;
+  }
+  .teach-list p {
+    margin-top: 4px;
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+  }
+
+  /* ── 시민과 함께 ── */
+  .citizen-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(12px, 1.6vw, 20px);
+  }
+  .citizen-photos figure {
+    margin: 0;
+  }
+  .citizen-photos :global(img) {
+    aspect-ratio: 16 / 9;
+  }
+  .cases {
+    margin-top: var(--sp-7);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    border-top: 1px solid var(--text);
+  }
+  .case {
+    padding: var(--sp-5) var(--sp-5) var(--sp-5) 0;
+  }
+  .case + .case {
+    padding-left: var(--sp-5);
+    border-left: 1px solid var(--rule);
+  }
+  .case-tag {
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    color: var(--sage-dark);
+  }
+  .case h3 {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-h4);
+    letter-spacing: -0.02em;
+  }
+  .case p:last-child {
+    margin-top: var(--sp-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+  }
+  .voices {
+    margin: var(--sp-6) 0 0;
+    padding: var(--sp-5) var(--sp-6);
+    border-radius: var(--r-lg);
+    background: var(--warm, var(--card-soft));
+  }
+  .voices figcaption {
+    margin: 0;
+    font-weight: 700;
+    color: var(--sage-dark);
+    font-size: var(--fs-sm);
+  }
+  .voices ul {
+    list-style: none;
+    margin: var(--sp-3) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3) var(--sp-6);
+    font-size: clamp(16px, 1.5vw, 18px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .citizen-more {
+    margin-top: var(--sp-4);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+  }
+  .citizen-more a {
+    color: var(--sage-dark);
+  }
+  .citizen-more a:hover {
+    text-decoration: underline;
+  }
+
+  .contact-line {
+    margin-top: var(--sp-6);
+    color: var(--text-2);
+  }
+  .contact-line a {
+    color: var(--sage-dark);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .tracks,
+    .teach-grid {
+      grid-template-columns: 1fr;
+    }
+    .cases {
+      grid-template-columns: 1fr;
+    }
+    .case,
+    .case + .case {
+      padding: var(--sp-4) 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+  @media (max-width: 760px) {
+    .citizen-photos {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ── 진행 방식 ── 가로 타임라인, 지나가면 선이 차오른다 */
+  /* 섹션 사이 빈칸 줄이기 — 타임라인과 FAQ 는 붙여 읽힌다 */
+  .process {
+    padding-bottom: clamp(32px, 4vw, 56px);
+  }
+  .faq-sec {
+    padding-top: clamp(32px, 4vw, 56px);
+  }
+  .flow {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(16px, 2vw, 28px);
+    position: relative;
+    view-timeline: --flow block;
   }
-  .why-item {
-    padding: var(--sp-6) 0;
-    border-top: 1px solid var(--rule);
+  .flow::before,
+  .flow::after {
+    content: "";
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 20px;
+    height: 2px;
+    background: var(--rule);
   }
-  .why-item:first-child {
-    border-top: 0;
-    padding-top: 0;
+  .flow::after {
+    background: var(--sage-dark);
+    transform-origin: left;
   }
-  .why-item h3 {
+  .flow-step {
+    position: relative;
+  }
+  .flow-dot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--r-pill);
+    background: var(--bg);
+    border: 2px solid var(--sage-dark);
+    color: var(--sage-dark);
+    font-family: var(--font-serif);
+    font-size: 15px;
+  }
+  .flow-en {
+    margin-top: var(--sp-5);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--sage-dark);
+  }
+  .flow-step h3 {
     margin-top: var(--sp-2);
-    font-size: var(--fs-h3);
-    letter-spacing: -0.03em;
-    line-height: 1.35;
+    font-size: var(--fs-h4);
+    letter-spacing: -0.02em;
   }
-  .why-item p {
-    margin-top: var(--sp-3);
+  .flow-desc {
+    margin-top: var(--sp-2);
     color: var(--text-2);
-    line-height: var(--lh-body);
-  }
-  .sources {
-    margin-top: var(--sp-7);
-    padding-top: var(--sp-4);
-    border-top: 1px solid var(--rule);
-    color: var(--text-3);
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     line-height: 1.7;
   }
-  .sources a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+
+  /* ── 스크롤 연동 등장 (CSS 스크롤 타임라인, 미지원이면 정지 상태로 다 보인다) ── */
+  @keyframes fill-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .flow::after {
+        animation: fill-x linear both;
+        animation-timeline: --flow;
+        animation-range: entry 40% cover 55%;
+      }
+      .flow-step {
+        animation: pop linear both;
+        animation-timeline: --flow;
+        animation-range: entry calc(30% + var(--i) * 10%) entry calc(60% + var(--i) * 10%);
+      }
+    }
   }
 
-  /* ── CHANGES ── 큰 컷 1 + 작은 컷 2 */
-  .change-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    /* 큰 컷 높이에 맞춰 작은 컷 둘이 위아래로 벌어지지 않게 — 첫 줄은 내용만큼 */
-    grid-template-rows: auto 1fr;
-    gap: clamp(32px, 4vw, 56px) clamp(24px, 4vw, 56px);
-  }
-  .change.is-lead {
-    grid-row: span 2;
-  }
-  .change-img {
-    aspect-ratio: 1 / 1;
-  }
-  .is-lead .change-img {
-    aspect-ratio: 4 / 3;
-  }
-  .change-kicker {
-    margin-top: var(--sp-5);
-    color: var(--sage-dark);
+  /* ── 성과 ── */
+  .dev-flag {
+    margin-bottom: var(--sp-5);
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px dashed var(--coral);
+    border-radius: var(--r-sm);
+    color: var(--coral);
     font-size: var(--fs-sm);
+  }
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    border-top: 1px solid var(--text);
+  }
+  .result {
+    padding: var(--sp-6) var(--sp-5) var(--sp-7) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .result dt {
+    color: var(--text-2);
     font-weight: 600;
   }
-  .change h3 {
-    margin-top: var(--sp-2);
+  .result dd {
+    margin: var(--sp-4) 0 0;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    font-family: var(--font-serif);
+  }
+  .result small {
+    margin-left: 2px;
+    font-family: var(--font-sans, inherit);
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+  }
+  .r-before {
     font-size: var(--fs-h3);
-    letter-spacing: -0.03em;
-    line-height: 1.35;
+    color: var(--text-3);
   }
-  .change-desc {
-    margin-top: var(--sp-3);
-    color: var(--text-2);
-    line-height: var(--lh-body);
-    max-width: 520px;
+  .r-arrow {
+    color: var(--text-3);
   }
-  /* 작은 컷 둘은 가로로 — 사진 왼쪽, 글 오른쪽 */
-  .change:not(.is-lead) {
-    display: grid;
-    grid-template-columns: 140px 1fr;
-    column-gap: var(--sp-5);
-    align-content: start;
+  .r-after {
+    font-size: var(--fs-display);
+    line-height: 1;
+    color: var(--pine);
   }
-  .change:not(.is-lead) .change-img {
-    grid-row: span 3;
-  }
-  .change:not(.is-lead) .change-kicker {
-    margin-top: 0;
-  }
-
-  /* ── TRUST ── */
-  .trust {
-    padding-block: clamp(40px, 5vw, 64px);
-  }
-  .trust-more {
+  .result-note {
     margin-top: var(--sp-4);
     color: var(--text-3);
-    font-size: var(--fs-sm);
-  }
-  .trust-more a {
-    color: var(--sage-dark);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    font-size: var(--fs-xs);
   }
 
   /* ── 반응형 ── */
+  @media (max-width: 1023px) {
+    .flow {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    /* 세로 타임라인 — 선은 왼쪽 세로로 */
+    .flow::before,
+    .flow::after {
+      left: 20px;
+      right: auto;
+      top: 20px;
+      bottom: 20px;
+      width: 2px;
+      height: auto;
+    }
+    .flow::after {
+      transform-origin: top;
+    }
+    .flow-step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      column-gap: var(--sp-5);
+      padding-bottom: var(--sp-6);
+    }
+    .flow-dot {
+      grid-row: span 3;
+    }
+    .flow-en {
+      margin-top: 0;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+      .flow::after {
+        animation-name: fill-y;
+      }
+    }
+  }
+  @keyframes fill-y {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
   @media (max-width: 900px) {
-    .hero-grid,
-    .why-grid,
-    .change-grid {
+    .hero-grid {
       grid-template-columns: 1fr;
     }
-    .why-figure {
-      position: static;
-    }
-    .change.is-lead {
-      grid-row: auto;
+    .result-grid {
+      grid-template-columns: 1fr;
     }
   }
   @media (max-width: 640px) {
@@ -462,13 +922,5 @@ const faqs = [
       width: 100%;
       justify-content: center;
     }
-    .change:not(.is-lead) {
-      grid-template-columns: 96px 1fr;
-    }
-  }
-  .more-title {
-    font-size: var(--fs-h3);
-    letter-spacing: -0.03em;
-    margin-bottom: var(--sp-6);
   }
 </style>

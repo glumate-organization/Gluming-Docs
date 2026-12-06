@@ -292,6 +292,18 @@ const posters = Object.fromEntries(
       top: 16px;
     }
   }
+  /* 같은 줄의 타일끼리 그림 칸이 같은 높이에서 시작하도록, 질문·설명 칸을 두 줄 높이로 맞춘다 */
+  @media (min-width: 641px) {
+    .tile-q {
+      min-height: calc(2em * 1.35);
+    }
+    .is-big .tile-q {
+      min-height: calc(2em * 1.28);
+    }
+    .tile-a {
+      min-height: calc(2em * 1.65);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .tile-phone,
     .tile-arrow {

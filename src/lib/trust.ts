@@ -1,5 +1,5 @@
 // 신뢰 정보 단일 출처 — 등록·수상·언론 보도·함께한 곳·프로그램 성과.
-// /program · /business 가 같은 값을 쓴다. 사실 확인된 것만 넣는다.
+// /app · /program 이 같은 값을 쓴다. 사실 확인된 것만 넣는다.
 
 /**
  * 글루밍 소식 — 수상·선정·등록·보도를 한 목록에 최신순으로. Credentials.astro 가 매거진 목록처럼 그린다.
@@ -72,7 +72,7 @@ export const ipSummary = [
 /**
  * 글루밍과 함께한 곳. 관계(role)를 반드시 함께 표시한다 —
  * 모든 곳을 "도입 고객"으로 읽히게 묶지 않기 위해서다.
- * 지금은 /business 에 노출하지 않는다(초기엔 빼고 진행). 다시 노출할 땐 섹션만 되살린다.
+ * 지금은 /program 에 노출하지 않는다(초기엔 빼고 진행). 다시 노출할 땐 섹션만 되살린다.
  * 로고는 각 기관의 사용 허락을 받은 뒤 src/assets 에 넣어 교체한다.
  */
 export const partners = [
@@ -86,7 +86,7 @@ export const partners = [
 /**
  * 장대 웰니스 메이커스 혈당관리 프로그램 성과.
  * ⚠️ 측정·집계가 확인되기 전까지 verified: false 로 둔다.
- *    false 이면 /business 성과 섹션은 개발 서버(npm run dev)에서만 보이고 배포 빌드에는 나오지 않는다.
+ *    false 이면 /program 성과 섹션은 개발 서버(npm run dev)에서만 보이고 배포 빌드에는 나오지 않는다.
  *    실제 값과 대상·기간·측정 방법(note)을 채운 뒤 true 로 바꾼다.
  */
 export const outcomes: {

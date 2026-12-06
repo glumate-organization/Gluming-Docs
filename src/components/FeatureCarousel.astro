@@ -2,6 +2,8 @@
 // 홈 기능 카드 — 왼쪽에 제목, 오른쪽에 가로로 넘기는 카드 (회사 사이트 glumate.co.kr 기술 섹션과 같은 결).
 // 카드 = 위: 생활 장면 루프 영상 + 그 위에 떠오르는 실제 앱 화면 조각 / 아래: 번호 · 기능 이름 · 질문.
 // 카드가 화면에 들어오면 앱 화면 조각이 아래에서 떠오르고, 이후 천천히 둥실거린다. 모션 줄이기 설정에서는 멈춘 채로 보인다.
+// 넓은 화면에서는 섹션이 화면에 고정되고, 세로 스크롤만큼 카드 줄이 왼쪽으로 넘어간다(is-pinned).
+// 좁은 화면·모션 줄이기·JS 없음에서는 손가락으로 넘기는 가로 스크롤 그대로다.
 import { Image, getImage } from 'astro:assets';
 import { featureScenes, featureUi } from '../lib/assets';
 import { features } from '../lib/features';
@@ -17,7 +19,8 @@ const items = await Promise.all(
 );
 ---
 
-<section class="fc" aria-labelledby="fc-title">
+<section class="fc" aria-labelledby="fc-title" data-fc>
+  <div class="fc-pin">
   <div class="fc-inner">
     <div class="fc-intro">
       <p class="eyebrow">기능</p>
@@ -32,6 +35,7 @@ const items = await Promise.all(
       </div>
     </div>
 
+    <div class="fc-view">
     <ul class="fc-track" data-fc-track>
       {
         items.map(({ f, scene, poster, ui }, i) => (
@@ -65,14 +69,18 @@ const items = await Promise.all(
         ))
       }
     </ul>
+    </div>
+  </div>
   </div>
 </section>
 
 <script>
   // 화면에 들어온 카드만 영상을 재생하고 앱 화면 조각을 띄운다. 나간 카드는 멈춰서 배터리를 아낀다.
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = window.matchMedia('(min-width: 901px)');
+  const section = document.querySelector<HTMLElement>('[data-fc]');
   const track = document.querySelector<HTMLElement>('[data-fc-track]');
-  if (track) {
+  if (section && track) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -90,11 +98,45 @@ const items = await Promise.all(
     );
     track.querySelectorAll('.fc-card').forEach((c) => io.observe(c));
 
+    // ── 스크롤에 맞춰 가로로 넘기기 ──
+    let max = 0;
+    let pinned = false;
+    const setup = () => {
+      pinned = wide.matches && !reduce;
+      section.classList.toggle('is-pinned', pinned);
+      track.style.transform = '';
+      section.style.height = '';
+      if (!pinned) return;
+      max = Math.max(0, track.scrollWidth - (track.parentElement as HTMLElement).clientWidth);
+      // 고정된 동안 세로로 max 만큼 더 내려가야 마지막 카드까지 도착한다
+      section.style.height = `${window.innerHeight + max}px`;
+      update();
+    };
+    const update = () => {
+      if (!pinned) return;
+      const p = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / (max || 1)));
+      track.style.transform = `translate3d(${-p * max}px, 0, 0)`;
+    };
+    let raf = 0;
+    window.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(update);
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', setup);
+    wide.addEventListener('change', setup);
+    setup();
+
     document.querySelectorAll<HTMLButtonElement>('.fc-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const card = track.querySelector<HTMLElement>('.fc-item');
         const step = card ? card.offsetWidth + 20 : 360;
-        track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: reduce ? 'auto' : 'smooth' });
+        const dir = Number(btn.dataset.dir);
+        if (pinned) window.scrollBy({ top: step * dir, behavior: 'smooth' });
+        else track.scrollBy({ left: step * dir, behavior: reduce ? 'auto' : 'smooth' });
       });
     });
   }
@@ -103,7 +145,29 @@ const items = await Promise.all(
 <style>
   .fc {
     padding: clamp(64px, 8vw, 112px) 0;
-    overflow: hidden;
+    overflow-x: clip;
+  }
+  /* 고정 모드 — 섹션 높이는 JS 가 (화면 높이 + 가로 이동 거리) 로 정한다 */
+  .fc.is-pinned {
+    padding: 0;
+  }
+  .fc.is-pinned .fc-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--nav-h);
+  }
+  .fc.is-pinned .fc-inner {
+    width: 100%;
+  }
+  /* 트랙 자체를 옮기고, 바깥 .fc-view 가 제목 옆 선에서 잘라 낸다 */
+  .fc.is-pinned .fc-track {
+    width: max-content;
+    overflow: visible;
+    scroll-snap-type: none;
+    will-change: transform;
   }
   /* 왼쪽 제목은 본문 컨테이너 왼쪽 선에 맞추고, 카드 줄은 화면 오른쪽 끝까지 흐른다 */
   .fc-inner {
@@ -165,7 +229,16 @@ const items = await Promise.all(
     border-color: var(--text);
   }
 
+  .fc-view {
+    min-width: 0;
+  }
+  .fc.is-pinned .fc-view {
+    overflow: hidden;
+    padding: 8px 0;
+    margin: -8px 0;
+  }
   .fc-track {
+    min-width: 0;
     list-style: none;
     margin: 0;
     padding: 4px var(--gutter, 20px) 12px 0;
