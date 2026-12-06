@@ -15,6 +15,5 @@
 - [혈당 노트](https://gluming.app/blog/): 혈당과 생활습관에 관한 글 모음 (RSS: https://gluming.app/rss.xml)
 - [글루밍즈](https://gluming.app/characters/): 컨디션을 함께 살피는 캐릭터 (저작권 등록 미술저작물)
 - [데스크톱 앱](https://gluming.app/desktop/): 컴퓨터 화면 위에서 함께하는 글루밍즈
-- [소개](https://gluming.app/about/): 글루밍이 만들어진 이유와 접근 방식
 - [의료 정보 기준·출처](https://gluming.app/medical/): 혈당 기준 범위, TIR, 운동 강도(MET), 예측 모델의 근거와 출처
 - [서비스 이용약관](https://gluming.app/terms/) · [개인정보처리방침](https://gluming.app/privacy/) · [배송·환불 규정](https://gluming.app/shipping/)

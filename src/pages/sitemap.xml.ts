@@ -6,8 +6,8 @@ import { getPublishedPosts, isoDate, postPath } from '../lib/blog';
 import { features } from '../lib/features';
 
 // 실제 서빙 URL(GitHub Pages, build.format=directory)은 트레일링 슬래시 형태 → canonical 과 동일.
-// business 는 /program 으로 보내는 이동 안내 페이지라 뺀다.
-const EXCLUDE = new Set(['404', 'business']);
+// business·about 은 다른 페이지로 보내는 이동 안내 페이지라 뺀다.
+const EXCLUDE = new Set(['404', 'business', 'about']);
 
 const pages = import.meta.glob('./**/*.astro');
 

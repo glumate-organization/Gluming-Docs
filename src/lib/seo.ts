@@ -21,7 +21,6 @@ export const pageNames: Record<string, string> = {
   '/app': '앱 소개',
   '/program': '혈당 관리 프로그램 도입',
   '/characters': '글루밍즈',
-  '/about': '소개',
   '/desktop': '데스크톱 앱',
   '/privacy': '개인정보처리방침',
   '/terms': '서비스 이용약관',
