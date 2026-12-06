@@ -71,7 +71,6 @@ const more = [
   <FeatureCarousel />
 
   <section class="chars-sec" aria-labelledby="chars-title">
-    <div class="container">
       <a class="sill" href="/characters">
         <video
           class="sill-video"
@@ -100,7 +99,6 @@ const more = [
           }
         </ul>
       </a>
-    </div>
   </section>
 
   <section class="news-sec">
@@ -271,12 +269,11 @@ const more = [
   .chars-sec {
     padding: var(--sp-5) 0 clamp(56px, 7vw, 96px);
   }
+  /* 창가 장면은 화면 좌우 끝까지 꽉 채운다. 문구 카드만 본문 폭 왼쪽 선에 맞춘다 */
   .sill {
     position: relative;
     display: block;
-    aspect-ratio: 21 / 9;
-    min-height: 420px;
-    border-radius: var(--r-2xl);
+    height: clamp(420px, 42vw, 760px);
     overflow: hidden;
     background: var(--card-soft);
     color: var(--text);
@@ -290,7 +287,7 @@ const more = [
   }
   .sill-copy {
     position: absolute;
-    left: clamp(20px, 4vw, 56px);
+    left: max(24px, calc((100vw - var(--maxw)) / 2));
     top: clamp(20px, 4vw, 52px);
     max-width: 440px;
     padding: var(--sp-5) var(--sp-6);
@@ -510,8 +507,8 @@ const more = [
       height: 420px;
     }
     .sill {
+      height: auto;
       aspect-ratio: 4 / 5;
-      min-height: 0;
     }
     .sill-video {
       object-position: 30% 50%;
