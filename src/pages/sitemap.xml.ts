@@ -3,9 +3,10 @@
 import type { APIRoute } from 'astro';
 import { SITE_URL } from '../lib/seo';
 import { getPublishedPosts, isoDate, postPath } from '../lib/blog';
+import { features } from '../lib/features';
 
 // 실제 서빙 URL(GitHub Pages, build.format=directory)은 트레일링 슬래시 형태 → canonical 과 동일.
-const EXCLUDE = new Set(['404', 'features']); // features → /about 으로 이동하는 안내 페이지
+const EXCLUDE = new Set(['404']);
 
 const pages = import.meta.glob('./**/*.astro');
 
@@ -20,6 +21,7 @@ export const GET: APIRoute = async () => {
   const urls = Object.keys(pages)
     .map(toPath)
     .filter((p): p is string => p !== null)
+    .concat(features.map((f) => `/features/${f.slug}/`))
     .sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b)));
   const posts = await getPublishedPosts();
 

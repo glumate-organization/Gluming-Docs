@@ -17,6 +17,7 @@ export const NAVER_SITE_VERIFICATION = 'f2ffe034ed60d0dba5e9feee879bd5b86592b6a4
 
 /** 브레드크럼 표시명 — 경로(트레일링 슬래시 제거) → 이름. Nav/Footer 라벨과 동일하게 유지. */
 export const pageNames: Record<string, string> = {
+  '/features': '기능',
   '/program': '프로그램',
   '/business': '기업 도입',
   '/characters': '글루밍즈',
@@ -118,6 +119,18 @@ export function mobileAppSchema(): JsonLd {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
     author: { '@id': ORG_ID },
     publisher: companyRef(),
+  };
+}
+
+/** 홈 > 기능 > 기능 상세. /features/<slug> 에서 `jsonLd` prop으로 전달. */
+export function featureBreadcrumbSchema(url: string, title: string): JsonLd {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '홈', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: pageNames['/features'], item: `${SITE_URL}/features/` },
+      { '@type': 'ListItem', position: 3, name: title, item: url },
+    ],
   };
 }
 

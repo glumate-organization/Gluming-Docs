@@ -1,15 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import AppTour from '../components/AppTour.astro';
+import FeatureTiles from '../components/FeatureTiles.astro';
 import Layout from '../layouts/Layout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import { programImages } from '../lib/assets';
 import { mobileAppSchema } from '../lib/seo';
 
-const title = '글루밍 소개 — 혈당 시뮬레이션·식사 기록·건강 리포트';
+const title = '글루밍 소개 | 고르기 직전에 옆에 있고 싶어서 만든 앱';
 const description =
-  '글루밍은 CGM 센서가 잰 혈당을 식사·운동 같은 행동과 잇는 웰니스 습관 보조 서비스예요. 혈당 시뮬레이션, 사진 한 장 식사 기록, 메이트 응원, 건강 리포트까지 실제 앱 화면으로 만나보세요.';
+  '글루밍은 CGM 센서가 잰 혈당을 식사·걸음 같은 행동과 잇는 웰니스 습관 보조 서비스예요. 왜 행동하기 전을 고집하는지, 지금까지 어떻게 만들어 왔는지 소개해요.';
 
 // 가치 블록 — 오른 뒤에 확인 vs 미리 살펴보기
 const beliefs = [
@@ -22,13 +22,13 @@ const beliefs = [
   {
     label: '미리 살펴볼 때',
     title: '고르기 전에 한 번 살펴봐요',
-    body: '먹기 전, 움직이기 전에 흐름을 한 번 보면 마음이 한결 가벼워요. 정답은 아니지만, 고르는 데 살며시 도움이 될 거예요.',
+    body: '먹기 전, 움직이기 전에 흐름을 한 번 보면 마음이 한결 가벼워요. 정답은 아니어도 고를 때 기준 하나가 생겨요.',
     tone: 'primary',
   },
   {
     label: '스스로 선택',
     title: '고르는 건 언제나 나예요',
-    body: '글루밍이 대신 정하지는 않아요. 내 몸의 흐름을 알아가도록 옆에서 거들고, 작은 습관이 차곡차곡 이어지도록 같이 응원할게요.',
+    body: '글루밍이 대신 정하지는 않아요. 내 몸의 흐름을 알아가도록 옆에서 거들고, 작은 습관이 이어지도록 같이 응원할게요.',
     tone: 'gold',
   },
 ];
@@ -55,16 +55,16 @@ const roadmap = [
   <section class="section hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Gluming — Our Story</span>
+        <span class="eyebrow">글루메이트 이야기</span>
         <h1 class="hero-title">
-          나의 몸을 이해하는<br />
-          <span class="accent">조금 더 다정한 방법</span>
+          고르기 직전,<br />
+          <span class="accent">옆에 있고 싶었어요</span>
         </h1>
         <p class="hero-lead">
-          글루밍은 몸에 붙이는 작은 혈당 센서(CGM)가 잰 값을 식사·운동 같은{' '}
-          <strong>일상의 행동</strong>과 이어주는 웰니스 습관 보조 서비스예요.<br />
-          지난 그래프를 되돌아보는 데서 멈추지 않고, 무언가를 선택하기{' '}
-          <strong>전에</strong> 내 혈당이 어떻게 변할지 가볍게 그려보도록 살며시 도와드릴게요.
+          글루밍은 몸에 붙이는 작은 혈당 센서(CGM)가 잰 값을 식사·걸음 같은 일상의 행동과
+          이어 주는 웰니스 습관 보조 서비스예요.<br />
+          지난 그래프를 되돌아보는 데서 멈추지 않고, 무언가를 고르기 전에 내 혈당이 어떻게 변할지
+          가볍게 그려 볼 수 있게 만들었어요.
         </p>
         <p class="hero-lead hero-lead-soft">
           정답을 정해 드리진 않아요.<br />
@@ -97,11 +97,11 @@ const roadmap = [
   <!-- 2. 우리가 믿는 것 -->
   <section class="section beliefs">
     <div class="container">
-      <SectionHead eyebrow="01 — Why Before" variant="split">
+      <SectionHead eyebrow="우리의 생각" variant="split">
         왜 ‘행동 전’일까요?
         <Fragment slot="sub">
           지난 기록을 보는 것도 물론 도움이 돼요.<br />
-          다만 글루밍은 <strong>고르기 직전</strong>, 그 순간에 옆에 있고 싶었어요.
+          다만 글루밍은 고르기 직전, 그 순간에 옆에 있고 싶었어요.
         </Fragment>
       </SectionHead>
       <ol class="belief-list">
@@ -123,17 +123,26 @@ const roadmap = [
     </div>
   </section>
 
-  <!-- 3. 앱 둘러보기 (옛 /features) -->
-  <AppTour />
+  <!-- 3. 앱 기능은 /features 로. 여기서는 질문 세 개만 보여 주고 넘긴다 -->
+  <section id="features" class="section app-link">
+    <div class="container">
+      <SectionHead eyebrow="앱 둘러보기" variant="split">
+        앱에서는 이렇게 보여요
+        <Fragment slot="sub">질문마다 실제 앱 화면으로 답해 둔 기능 페이지가 있어요.</Fragment>
+      </SectionHead>
+      <FeatureTiles slugs={['meal-sim', 'after-meal', 'mate']} variant="row" />
+      <p class="app-link-all"><a href="/features">기능 전체 보기 →</a></p>
+    </div>
+  </section>
 
   <!-- 4. 진행 단계 -->
   <section id="about-roadmap" class="section roadmap">
     <div class="container">
-      <SectionHead eyebrow="03 — Where We Are" variant="split">
+      <SectionHead eyebrow="지금까지" variant="split">
         여기까지 왔어요
         <Fragment slot="sub">
-          글루밍이 어떻게 걸어왔는지 가볍게 보여드릴게요.<br />
-          앞으로도 <strong>저희와 함께해요!</strong>
+          처음 기획부터 지금까지 걸어온 길이에요.<br />
+          써 주시는 분들의 이야기를 들으며 계속 고치고 있어요.
         </Fragment>
       </SectionHead>
       <ol class="timeline">
@@ -163,11 +172,9 @@ const roadmap = [
         <div class="notice-body">
           <h2 class="notice-title">건강에 관한 중요한 안내예요</h2>
           <p>
-            글루밍은 생활습관 관리를 돕는 <strong>웰니스 서비스</strong>이며, 의료
-            행위가 아니에요.<br />
+            글루밍은 생활습관 관리를 돕는 웰니스 서비스이며, 의료 행위가 아니에요.<br />
             질병의 진단이나 치료를 대신하지 않고, 알려 드리는 정보는 참고용이에요.<br />
-            건강과 관련한 판단이나 결정은 <strong>반드시 의사 등 전문가</strong>와
-            상의해 주세요.
+            건강과 관련한 판단이나 결정은 반드시 의사 등 전문가와 상의해 주세요.
           </p>
         </div>
       </aside>
@@ -485,5 +492,12 @@ const roadmap = [
       flex-direction: column;
       gap: 12px;
     }
+  }
+  .app-link-all {
+    margin-top: var(--sp-6);
+  }
+  .app-link-all a {
+    font-weight: 700;
+    color: var(--sage-dark);
   }
 </style>

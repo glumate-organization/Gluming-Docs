@@ -6,7 +6,7 @@ import PhoneFrame from './PhoneFrame.astro';
 
 interface Props {
   items: {
-    en: string;
+    label: string;
     title: string;
     desc: string;
     points?: string[];
@@ -24,7 +24,7 @@ const { items } = Astro.props;
         <li class:list={['tour-step', { 'is-active': i === 0 }]} data-step={i}>
           <p class="tour-en">
             <span class="tour-num">{String(i + 1).padStart(2, '0')}</span>
-            {t.en}
+            {t.label}
           </p>
           <h3>{t.title}</h3>
           <p class="tour-desc">{t.desc}</p>
@@ -150,10 +150,8 @@ const { items } = Astro.props;
     display: flex;
     align-items: baseline;
     gap: 10px;
-    font-family: var(--font-serif);
     font-size: 13px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-weight: 700;
     color: var(--sage-dark);
   }
   .tour-num {

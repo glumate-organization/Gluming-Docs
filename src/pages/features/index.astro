@@ -1,0 +1,90 @@
+---
+// 기능 목록 — 궁금한 질문을 골라 들어가는 입구. 옛 /features(→/about) 안내 페이지를 대신한다.
+import { Image } from 'astro:assets';
+import FeatureTiles from '../../components/FeatureTiles.astro';
+import Layout from '../../layouts/Layout.astro';
+import { featurePhotos } from '../../lib/assets';
+import { mobileAppSchema } from '../../lib/seo';
+
+const title = '글루밍 기능 | 혈당실험소·식후 혈당·리포트·메이트';
+const description =
+  '이거 먹으면 얼마나 오를까, 오늘 하루는 어땠을까. 궁금한 질문을 골라 글루밍 앱이 실제로 어떻게 보여 주는지 화면으로 확인해 보세요.';
+---
+
+<Layout title={title} description={description} jsonLd={[mobileAppSchema()]}>
+  <section class="fi-head">
+    <div class="container fi-grid">
+      <div>
+        <p class="eyebrow">기능</p>
+        <h1 class="fi-title">궁금한 질문을<br />골라 보세요</h1>
+        <p class="fi-lead">
+          질문마다 실제 앱 화면으로 답해 드려요. 무엇을 먹을지, 얼마나 걸을지 고르기 전에 글루밍이
+          무엇을 보여 주는지 하나씩 눌러 보세요.
+        </p>
+      </div>
+      <figure class="fi-photo">
+        <Image
+          src={featurePhotos.bambooSteamer}
+          alt="뚜껑을 살짝 연 대나무 찜기 안에 찐 옥수수 두 토막과 삶은 달걀 하나."
+          widths={[320, 480, 640]}
+          sizes="(max-width: 760px) 40vw, 260px"
+          loading="eager"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="fi-list">
+    <div class="container">
+      <FeatureTiles variant="grid" as="h2" />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .fi-head {
+    padding: clamp(40px, 6vw, 88px) 0 var(--sp-7);
+  }
+  .fi-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--sp-7);
+    align-items: end;
+  }
+  .fi-title {
+    font-size: var(--fs-h1);
+    line-height: var(--lh-title);
+    letter-spacing: -0.045em;
+  }
+  .fi-lead {
+    margin-top: var(--sp-5);
+    max-width: 34em;
+    color: var(--text-2);
+    font-size: var(--fs-lead);
+    line-height: 1.75;
+  }
+  .fi-photo {
+    margin: 0;
+    width: clamp(160px, 20vw, 260px);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--r-xl);
+  }
+  .fi-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .fi-list {
+    padding-bottom: var(--section-y);
+  }
+  @media (max-width: 640px) {
+    .fi-grid {
+      grid-template-columns: 1fr;
+    }
+    .fi-photo {
+      width: 52%;
+    }
+  }
+</style>

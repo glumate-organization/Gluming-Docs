@@ -76,7 +76,7 @@ export const characters: CharacterInfo[] = [
   {
     key: 'dodami',
     name: '도디',
-    tagline: '차곡차곡 기록을 도와주는 든든한 친구',
+    tagline: '하루의 작은 기록을 모아 두는 든든한 친구',
     accent: 'var(--primary)',
     copyright: { no: 'C-2026-051747', title: 'Dodi(도디)', date: '2026-10-16' },
     states: {
@@ -220,119 +220,75 @@ export const oauthImages = {
 };
 
 // ── 실제 앱 화면 스크린샷 ───────────────────────────────
-// 실제 구동 화면을 그대로 번들한다(외부 의존 0). 개인 이름이 노출된 컷은
-// 앱 기본 표기인 "글루밍님"으로 치환한 뒤 저장했다.
-// 모두 세로 비율 약 9:19.5 (아이폰 전체 화면).
-import screenHomeGreat from '../assets/screens/home-great.png';
-import screenHomeGood from '../assets/screens/home-good.png';
-import screenHomeHeavy from '../assets/screens/home-heavy.png';
-import screenHomeAlert from '../assets/screens/home-alert.png';
-import screenHomeSleep from '../assets/screens/home-sleep.png';
-import screenSimExercise from '../assets/screens/sim-exercise.png';
-import screenLogExercise from '../assets/screens/log-exercise.png';
-import screenMealDetect from '../assets/screens/meal-detect.png';
-import screenMission from '../assets/screens/mission.png';
-import screenReportGlucose from '../assets/screens/report-glucose.png';
-import screenReportMeal from '../assets/screens/report-meal.png';
-import screenReportMealDetail from '../assets/screens/report-meal-detail.png';
-import screenGlucoseDetail from '../assets/screens/glucose-detail.png';
-import screenDailyLog from '../assets/screens/daily-log.png';
-import screenSensorSetup from '../assets/screens/sensor-setup.png';
-import screenOnboarding from '../assets/screens/onboarding.png';
-import screenMarket from '../assets/screens/market.png';
-import screenDailyLogToday from '../assets/screens/daily-log-today.png';
-import screenGlucoseDetailDay from '../assets/screens/glucose-detail-day.png';
-import screenHomeToday from '../assets/screens/home-today.png';
-import screenLabInput from '../assets/screens/lab-input.png';
-import screenLabResult from '../assets/screens/lab-result.png';
-import screenMateList from '../assets/screens/mate-list.png';
-import screenMateDetail from '../assets/screens/mate-detail.png';
-import screenMateCheer from '../assets/screens/mate-cheer.png';
+// 2026-11-27 iPhone 캡처 (1206px 폭). 홈·마켓·미션은 테스트 포인트 칩이 보이는 상단을 잘라 냈다.
+// 블로그 글이 상대경로로 쓰는 옛 캡처(report-glucose.png 등)는 파일만 남아 있고 여기서는 쓰지 않는다.
+import screenHome from '../assets/screens/app-home.png';
+import screenRecord from '../assets/screens/app-record.png';
+import screenScore from '../assets/screens/app-score.png';
+import screenLabInput from '../assets/screens/app-lab-input.png';
+import screenLabResult from '../assets/screens/app-lab-result.png';
+import screenLabFull from '../assets/screens/app-lab-full.png';
+import screenLabFoods from '../assets/screens/app-lab-foods.png';
+import screenMealDetail from '../assets/screens/app-meal-detail.png';
+import screenMealDetail2 from '../assets/screens/app-meal-detail-2.png';
+import screenReportMeal from '../assets/screens/app-report-meal.png';
+import screenReportGlucose from '../assets/screens/app-report-glucose.png';
+import screenExercise from '../assets/screens/app-exercise.png';
+import screenQuiz from '../assets/screens/app-quiz.png';
+import screenMission from '../assets/screens/app-mission.png';
+import screenMate from '../assets/screens/app-mate.png';
+import screenMateDetail from '../assets/screens/app-mate-detail.png';
+import screenMarket from '../assets/screens/app-market.png';
 
 export const screens = {
-  homeGreat: screenHomeGreat, // 컨디션 아주 좋음 (노랑)
-  homeGood: screenHomeGood, // 리듬이 좋음 (초록)
-  homeHeavy: screenHomeHeavy, // 몸이 조금 무거움 (보라)
-  homeAlert: screenHomeAlert, // 살펴봐 주세요 (분홍)
-  homeSleep: screenHomeSleep, // 쉬는 중 (파랑)
-  simExercise: screenSimExercise, // 운동별 예상 변화 비교
-  logExercise: screenLogExercise, // 운동 기록 입력
-  mealDetect: screenMealDetect, // 사진 한 장에서 음식 여러 개 인식
-  mission: screenMission, // 미션 · 포인트
-  reportGlucose: screenReportGlucose, // 14일 혈당 리포트
-  reportMeal: screenReportMeal, // 14일 식사 리포트
-  reportMealDetail: screenReportMealDetail, // 끼니별 상승폭 상세
-  glucoseDetail: screenGlucoseDetail, // 하루 혈당 곡선 상세
-  dailyLog: screenDailyLog, // 하루 기록 (혈당 곡선 · 걸음 · 물 · 기록 내역)
-  sensorSetup: screenSensorSetup, // 센서 연동 안내 (구버전 · 바로잰 Fit 탭 포함 — 사이트에서는 안 씀)
-  market: screenMarket, // 마켓 · 미션 포인트로 캐릭터 수집
-  dailyLogToday: screenDailyLogToday, // 오늘 기록 (곡선 · 식사 마커 · 현재값)
-  glucoseDetailDay: screenGlucoseDetailDay, // 혈당 상세 (하루 곡선 · 타임라인)
-  homeToday: screenHomeToday, // 홈 · 컨디션 완전 좋음 (노랑) + 혈당실험소 진입
-  labInput: screenLabInput, // 혈당실험소 · 음식 담기 · 인원 선택
-  labResult: screenLabResult, // 혈당실험소 · 예측 결과
-  mateList: screenMateList, // 메이트 목록 · 응원하기
-  mateDetail: screenMateDetail, // 메이트의 오늘 (컨디션 · 곡선)
-  mateCheer: screenMateCheer, // 응원 메시지 고르기
-  onboarding: screenOnboarding, // 온보딩
+  home: screenHome, // 홈 · 보미 쉬는 중 · 지금 혈당 129 · 오늘 혈당 흐름 (상단 잘림)
+  record: screenRecord, // 하루 기록 · 주간 날짜 · 하루 곡선 · 식사 띠
+  score: screenScore, // 홈 아래쪽 · 오늘의 점수 94 · 오늘 할 일
+  labInput: screenLabInput, // 혈당실험소 · 음식 담기 · 인원
+  labResult: screenLabResult, // 혈당실험소 · 예상 혈당 변화 결과
+  labFull: screenLabFull, // 혈당실험소 · 입력 + 결과 한 화면
+  labFoods: screenLabFoods, // 음식 검색 목록
+  mealDetail: screenMealDetail, // 식후 혈당 상세 · 사진 + 2시간 곡선
+  mealDetail2: screenMealDetail2, // 식후 혈당 상세 아래쪽 · 먹은 음식 · 안내
+  reportMeal: screenReportMeal, // 식사 리포트 · 많이 오른 끼니
+  reportGlucose: screenReportGlucose, // 혈당 리포트 · 평균 하루 · 숫자
+  exercise: screenExercise, // 운동별 30분 후 혈당 변화 비교
+  quiz: screenQuiz, // 글루밍 퀴즈
+  mission: screenMission, // 미션 (상단 잘림)
+  mate: screenMate, // 메이트 목록 · 응원하기
+  mateDetail: screenMateDetail, // 메이트 상세 · 오늘의 점수
+  market: screenMarket, // 마켓 · 캐릭터 (상단 잘림)
 };
 
-// ── 라이프스타일 사진 (홈) ──────────────────────────────
-// 앱 화면 대신 "건강하게 · 함께 · 즐겁게" 분위기를 전하는 장면들. 원본 1672×941, JPEG.
-import lifeCafeCheck from '../assets/lifestyle/cafe-check.jpg';
-import lifeCoupleWalk from '../assets/lifestyle/couple-walk.jpg';
-import lifeFamilyCooking from '../assets/lifestyle/family-cooking.jpg';
-import lifeFamilyWalk from '../assets/lifestyle/family-walk.jpg';
-import lifeMomentsCollage from '../assets/lifestyle/moments-collage.jpg';
-import lifeThreeGenerations from '../assets/lifestyle/three-generations.jpg';
+// ── 기능 페이지 오브젝트 컷 (Higgsfield, 2026-12-07) ────────
+// 기존 오브젝트 컷과 같은 꼬리 프롬프트(크림 배경 · 창가 자연광 · 35mm 필름 · 사람/글자 없음).
+import fpScaleOnigiri from '../assets/program/scale-onigiri.jpg';
+import fpSevenDishes from '../assets/program/seven-dishes.jpg';
+import fpMarketTote from '../assets/program/market-tote.jpg';
+import fpTangerines from '../assets/program/tangerines.jpg';
+import fpBambooSteamer from '../assets/program/bamboo-steamer.jpg';
 
-export const lifestyle = {
-  cafeCheck: lifeCafeCheck, // 햇살 좋은 카페, 폰으로 혈당 확인하는 여성 + 마스코트 (히어로)
-  familyWalk: lifeFamilyWalk, // 노을 강변, 네 식구 산책
-  coupleWalk: lifeCoupleWalk, // 노을 강변, 중년 부부 산책
-  threeGenerations: lifeThreeGenerations, // 삼대가 팔짱 끼고 걷는 장면
-  familyCooking: lifeFamilyCooking, // 햇살 드는 부엌, 온 가족 샐러드 준비
-  momentsCollage: lifeMomentsCollage, // 손글씨 문구가 얹힌 7컷 콜라주
+export const featurePhotos = {
+  scaleOnigiri: fpScaleOnigiri, // 주방 저울 위 삼각김밥 → /features/meal-sim
+  sevenDishes: fpSevenDishes, // 작은 그릇 일곱 개 → /features/report
+  marketTote: fpMarketTote, // 장바구니 → /features/move
+  tangerines: fpTangerines, // 귤 두 개 → /features/mate
+  bambooSteamer: fpBambooSteamer, // 대나무 찜기 → /features 목록
 };
 
-/** 홈 화면의 컨디션 표정 5종 (표시 순서) */
-export const conditionScreens: {
-  key: string;
-  label: string;
-  caption: string;
-  img: ImageMetadata;
-}[] = [
-  {
-    key: 'great',
-    label: '아주 좋아요',
-    caption: '오늘 컨디션 완전 좋아요!',
-    img: screenHomeGreat,
-  },
-  {
-    key: 'good',
-    label: '좋아요',
-    caption: '리듬이 아주 좋아요, 이대로 가요!',
-    img: screenHomeGood,
-  },
-  {
-    key: 'heavy',
-    label: '조금 무거워요',
-    caption: '으.. 몸이 조금 무거워요..',
-    img: screenHomeHeavy,
-  },
-  {
-    key: 'alert',
-    label: '살펴봐 주세요',
-    caption: '지금 좀 위험해요, 살펴봐 주세요..',
-    img: screenHomeAlert,
-  },
-  {
-    key: 'sleep',
-    label: '쉬는 중',
-    caption: '쿨쿨.. 푹 쉬고 있어요',
-    img: screenHomeSleep,
-  },
-];
+// ── 루프 영상 (Higgsfield Seedance, 4초 · 무음 · 834×1112) ─────
+// 포스터는 영상 첫 프레임이라 재생이 시작돼도 화면이 튀지 않는다.
+import loopTeapot from '../assets/loops/teapot.mp4';
+import loopGlass from '../assets/loops/glass.mp4';
+import loopTeapotPoster from '../assets/loops/teapot-poster.jpg';
+import loopGlassPoster from '../assets/loops/glass-poster.jpg';
+
+export const featureLoops = {
+  teapot: loopTeapot as string,
+  glass: loopGlass as string,
+  teapotPoster: loopTeapotPoster,
+  glassPoster: loopGlassPoster,
+};
 
 // ── 오브젝트 컷 (/program · /business) ─────────────────────
 // 단색 종이 배경 + 중심 오브젝트 하나. 사람·장면 대신 물건으로 생활을 말한다.

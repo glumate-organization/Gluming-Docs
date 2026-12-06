@@ -10,7 +10,7 @@ import { desktopLinks, storeLinks } from '../lib/links';
 // 영상이 뜨기 전(또는 '동작 줄이기' 설정)에는 첫 프레임을 보여준다.
 const poster = await getImage({ src: heroPoster, width: 1280, format: 'webp' });
 
-const title = '글루밍 데스크톱 — 컴퓨터 화면 위의 글루밍즈';
+const title = '글루밍 데스크톱 | 컴퓨터 화면 위의 글루밍즈';
 const description =
   '일하는 동안에도 글루밍즈가 화면 한쪽에서 함께해요. Mac과 Windows용 글루밍 데스크톱 앱을 내려받고, 글루밍 앱으로 QR을 찍어 연결해 보세요.';
 
@@ -59,7 +59,7 @@ const notes = [
   <section class="hero section">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow">Gluming for Desktop</span>
+        <span class="eyebrow">데스크톱</span>
         <h1 class="section-title">컴퓨터 화면 위에서도<br />글루밍즈와 함께해요</h1>
         <p class="section-sub">
           일하는 동안에도 글루밍즈가 화면 한쪽에서 곁을 지켜요.<br />
@@ -103,7 +103,7 @@ const notes = [
   <!-- ── 연결 방법 ── -->
   <section class="section steps-section">
     <div class="container">
-      <SectionHead eyebrow="01 — How to Start">세 단계면 준비가 끝나요</SectionHead>
+      <SectionHead eyebrow="시작하기">세 단계면 준비가 끝나요</SectionHead>
       <ol class="steps">
         {
           steps.map((s, i) => (
@@ -121,7 +121,7 @@ const notes = [
   <!-- ── 안내 ── -->
   <section class="section notes-section">
     <div class="container">
-      <SectionHead eyebrow="02 — Good to Know">미리 알아두면 좋아요</SectionHead>
+      <SectionHead eyebrow="알아 두기">미리 알아두면 좋아요</SectionHead>
       <dl class="notes">
         {
           notes.map((n) => (

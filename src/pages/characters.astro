@@ -13,14 +13,14 @@ import {
 // set:html 로 렌더 — <strong>은 굵게 강조(색·이탤릭 X), <br />로 짧게 끊어 읽기 좋게.
 const blurbs: Record<string, string> = {
   dodami:
-    '도디는 하루의 작은 기록을 <strong>차곡차곡 모아두는 걸</strong> 제일 좋아해요.<br />' +
+    '도디는 하루의 작은 기록을 모아 두는 걸 제일 좋아해요.<br />' +
     '오늘 뭘 먹었는지, 얼마나 걸었는지 같이 들여다보고요.<br />' +
     '“오늘도 잘 챙겼어요” 하고 다정하게 토닥여 준답니다.<br />' +
     '<strong>든든한 맏이 같은 친구</strong>랄까요?',
   lumo:
     '루모는 하루의 흐름을 <strong>환하게 비춰 주는 친구</strong>예요.<br />' +
     '아침엔 가볍게 깨워 주고요.<br />' +
-    '나른한 오후엔 “잠깐 스트레칭 어때요?” 하고 살며시 챙겨요.<br />' +
+    '나른한 오후엔 “잠깐 스트레칭 어때요?” 하고 슬쩍 챙겨요.<br />' +
     '밝고 호기심 많아서, 루모랑 있으면 하루가 조금 더 산뜻해져요.',
   ppomi:
     '보미는 <strong>아주 작은 움직임에도 신나게 박수</strong>를 쳐 주는 응원 담당이에요.<br />' +
@@ -36,20 +36,19 @@ const blurbs: Record<string, string> = {
 ---
 
 <Layout
-  title="글루밍즈 — 글루밍의 컨디션 친구들"
+  title="글루밍즈 | 글루밍의 컨디션 친구들"
   description="글루밍즈는 하루의 리듬을 함께 살피는 글루밍의 컨디션 친구들이에요. 네 친구의 다양한 표정을 만나보세요."
 >
   <!-- ── HERO ─────────────────────────────────────────── -->
   <section class="hero section">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow">MEET THE GLUMINGS</span>
+        <span class="eyebrow">글루밍즈</span>
         <h1 class="section-title">하루의 리듬을 함께 살피는 네 친구</h1>
         <p class="section-sub">
-          안녕하세요, 저희가 <strong>글루밍즈</strong>예요.<br />
-          오늘의 기분과 컨디션을 살며시 비춰 주는 친구들이랍니다.<br />
-          산뜻한 날엔 같이 신나고, 나른한 날엔 가만히 곁을 지켜요.<br />
-          매일의 작은 습관, 저희랑 같이 챙겨보는 건 어떠세요?
+          글루밍 홈 화면에 사는 네 친구예요.<br />
+          지금 혈당 흐름에 맞춰 신나기도, 나른해하기도, 푹 자기도 해요.<br />
+          미션으로 모은 포인트로 마켓에서 한 명씩 데려올 수 있어요.
         </p>
         <div class="hero-cta">
           <StoreButtons size="lg" />
@@ -140,7 +139,7 @@ const blurbs: Record<string, string> = {
                 ))}
               </ul>
               <p class="faces-note">
-                오늘의 기분과 컨디션에 따라 표정이 <strong>살며시 바뀌어요.</strong>
+                오늘의 기분과 컨디션에 따라 표정이 바뀌어요.
               </p>
             </div>
           </div>
@@ -152,7 +151,7 @@ const blurbs: Record<string, string> = {
   <!-- ── 저작권 등록 ──────────────────────────────────── -->
   <section class="section copyright">
     <div class="container copyright-grid">
-      <SectionHead eyebrow="Copyright">
+      <SectionHead eyebrow="저작권">
         글루밍즈는 등록된 저작물이에요
         <Fragment slot="sub">
           네 친구는 글루메이트가 한국저작권위원회에 미술저작물로 등록한 저작물이에요.
@@ -183,19 +182,6 @@ const blurbs: Record<string, string> = {
     </div>
   </section>
 
-  <!-- ── CTA ──────────────────────────────────────────── -->
-  <section class="cta-band section">
-    <div class="container cta-inner">
-      <hr class="rule cta-rule" />
-      <span class="eyebrow">START TOGETHER</span>
-      <h2 class="cta-title">글루밍즈와 함께 시작해 볼까요?</h2>
-      <p class="cta-sub">
-        네 친구가 매일의 리듬을 <strong>곁에서 함께 살펴 줄게요.</strong><br />
-        지금 내려받고 오늘부터 같이 시작해 봐요.
-      </p>
-      <StoreButtons size="lg" />
-    </div>
-  </section>
 </Layout>
 
 <style>
@@ -328,11 +314,7 @@ const blurbs: Record<string, string> = {
   /* 흰 카드 대신 캐릭터 색이 은은히 번지는 면 */
   .char-art {
     border-radius: var(--r-lg);
-    background: radial-gradient(
-      circle at 50% 44%,
-      color-mix(in srgb, var(--accent) 20%, transparent),
-      transparent 66%
-    );
+    background: color-mix(in srgb, var(--accent) 9%, var(--surface));
     display: grid;
     place-items: center;
     padding: clamp(32px, 5vw, 64px);
@@ -452,29 +434,6 @@ const blurbs: Record<string, string> = {
     color: var(--text-3);
   }
 
-
-  /* ── CTA ─────────────────────────────────────────── */
-  .cta-rule {
-    margin: 0 0 clamp(40px, 6vw, 72px);
-    max-width: var(--measure);
-  }
-  .cta-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .cta-title {
-    font-size: var(--fs-h2);
-    letter-spacing: -0.04em;
-    line-height: var(--lh-title);
-  }
-  .cta-sub {
-    margin: var(--sp-5) 0 var(--sp-6);
-    color: var(--text-2);
-    font-size: var(--fs-lead);
-    line-height: var(--lh-body);
-    max-width: 520px;
-  }
 
   /* ── 반응형 ──────────────────────────────────────── */
 
@@ -598,12 +557,5 @@ const blurbs: Record<string, string> = {
       padding: 4px 10px;
     }
 
-
-    .cta-title {
-      font-size: 26px;
-    }
-    .cta-sub {
-      margin-top: 16px;
-    }
   }
 </style>

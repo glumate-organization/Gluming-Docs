@@ -1,0 +1,303 @@
+---
+// "손끝 측정 점 몇 개" vs "이어진 곡선 + 지금 이후 미리보기" — 같은 가상의 하루를 두 방식으로 비교한다.
+// mg/dL 수치는 일부러 넣지 않는다 (근거 없는 수치 금지). /features/daily 에서 쓴다.
+---
+
+  <div class="compare">
+    <article class="compare-col is-before reveal">
+      <span class="compare-tag">손끝 측정</span>
+      <h3>하루 몇 번, 점으로만 봐요</h3>
+      <svg class="cg" viewBox="0 0 400 206" role="img"
+        aria-label="하루 다섯 번 잰 혈당 점만 보이고, 그 사이 새벽의 내림과 식후의 오름은 보이지 않는 그래프">
+        <rect x="36" y="76" width="352" height="60" class="cg-band" />
+        <line x1="36" y1="76" x2="388" y2="76" class="cg-edge" />
+        <line x1="36" y1="136" x2="388" y2="136" class="cg-edge" />
+        <text x="42" y="130" class="cg-band-cap">목표 범위</text>
+        <path d="M36.0 112 C42.1 113.3 60.5 113.7 72.7 120 C84.9 126.3 99.5 148.7 109.3 150 C119.1 151.3 124.0 134.7 131.3 128 C138.6 121.3 146.7 122.7 153.3 110 C159.9 97.3 164.5 54.0 170.9 52 C177.3 50.0 184.7 88.0 191.5 98 C198.3 108.0 205.4 117.7 212.0 112 C218.6 106.3 224.2 65.3 231.1 64 C237.9 62.7 245.3 95.7 253.1 104 C260.9 112.3 270.2 113.3 278.0 114 C285.8 114.7 292.4 117.7 300.0 108 C307.6 98.3 315.7 57.7 323.5 56 C331.3 54.3 336.1 89.0 346.9 98 C357.6 107.0 381.1 108.0 388.0 110" class="cg-ghost" />
+        <g class="cg-miss">
+          <g transform="translate(109.3 150)"><circle r="9" /><text y="4">?</text></g>
+          <g transform="translate(170.9 48)"><circle r="9" /><text y="4">?</text></g>
+          <g transform="translate(231.1 60)"><circle r="9" /><text y="4">?</text></g>
+          <g transform="translate(323.5 52)"><circle r="9" /><text y="4">?</text></g>
+        </g>
+        <g class="cg-pts">
+          <circle cx="146" cy="116" r="5" />
+          <circle cx="204.7" cy="110" r="5" />
+          <circle cx="263.3" cy="110" r="5" />
+          <circle cx="300" cy="108" r="5" />
+          <circle cx="366" cy="104" r="5" />
+        </g>
+        <text x="388" y="22" class="cg-note" text-anchor="end">이 사이엔 알 수 없어요</text>
+        <g class="cg-axis">
+          <line x1="36" y1="180" x2="388" y2="180" />
+          <text x="36" y="198">0시</text>
+          <text x="124" y="198">6시</text>
+          <text x="212" y="198">12시</text>
+          <text x="300" y="198">18시</text>
+          <text x="388" y="198">24시</text>
+        </g>
+      </svg>
+      <p>
+        손끝으로 재는 혈당은 하루 몇 번의 순간만 남겨요.<br />
+        그 사이에 오르고 내린 흐름은 보이지 않아서, 무엇이 영향을 줬는지
+        짐작만 하게 돼요.
+      </p>
+    </article>
+
+    <article class="compare-col is-after reveal">
+      <span class="compare-tag accent">글루밍</span>
+      <h3>흐름을 잇고, 다음을 미리 봐요</h3>
+      <svg class="cg" viewBox="0 0 400 206" role="img"
+        aria-label="하루 흐름이 이어진 곡선으로 새벽 내림과 식후 오름이 보이고, 지금 이후는 그대로일 때와 걷고 났을 때의 흐름을 미리 그려 보여주는 그래프">
+        <rect x="300" y="12" width="88" height="168" class="cg-ahead" />
+        <rect x="36" y="76" width="352" height="60" class="cg-band is-on" />
+        <line x1="36" y1="76" x2="388" y2="76" class="cg-edge" />
+        <line x1="36" y1="136" x2="388" y2="136" class="cg-edge" />
+        <text x="42" y="130" class="cg-band-cap is-on">목표 범위</text>
+        <line x1="300" y1="12" x2="300" y2="180" class="cg-now" />
+        <text x="304" y="24" class="cg-now-cap">지금</text>
+        <path d="M36.0 112 C42.1 113.3 60.5 113.7 72.7 120 C84.9 126.3 99.5 148.7 109.3 150 C119.1 151.3 124.0 134.7 131.3 128 C138.6 121.3 146.7 122.7 153.3 110 C159.9 97.3 164.5 54.0 170.9 52 C177.3 50.0 184.7 88.0 191.5 98 C198.3 108.0 205.4 117.7 212.0 112 C218.6 106.3 224.2 65.3 231.1 64 C237.9 62.7 245.3 95.7 253.1 104 C260.9 112.3 270.2 113.3 278.0 114 C285.8 114.7 296.3 109.0 300.0 108" pathLength="1" class="cg-line cg-draw" />
+        <path d="M300.0 108 C303.9 99.3 315.7 57.7 323.5 56 C331.3 54.3 336.1 89.0 346.9 98 C357.6 107.0 381.1 108.0 388.0 110" class="cg-pred" />
+        <path d="M300.0 108 C303.4 104.0 314.1 84.7 320.5 84 C326.9 83.3 326.9 99.3 338.1 104 C349.4 108.7 379.7 110.7 388.0 112" class="cg-walk" />
+        <circle cx="300" cy="108" r="5" class="cg-head" />
+        <g class="cg-chip">
+          <circle cx="109.3" cy="150" r="4.5" />
+          <text x="109.3" y="170" text-anchor="middle">새벽 내림</text>
+          <circle cx="170.9" cy="52" r="4.5" />
+          <text x="170.9" y="38" text-anchor="middle">식후 오름</text>
+        </g>
+        <text x="338" y="44" class="cg-pred-cap">그대로라면</text>
+        <text x="384" y="130" class="cg-walk-cap" text-anchor="end">10분 걸으면</text>
+        <g class="cg-axis">
+          <line x1="36" y1="180" x2="388" y2="180" />
+          <text x="36" y="198">0시</text>
+          <text x="124" y="198">6시</text>
+          <text x="212" y="198">12시</text>
+          <text x="300" y="198">18시</text>
+          <text x="388" y="198">24시</text>
+        </g>
+      </svg>
+      <p>
+        이어진 흐름에서 놓치던 오르내림이 보여요.<br />
+        먹기 전·걷기 전에 다음 흐름을 미리 그려 보고, 무엇을 해 보면 좋을지 알려 드려요.
+      </p>
+    </article>
+  </div>
+
+<style>
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--rule);
+  }
+  .compare-col {
+    padding: var(--sp-7) clamp(24px, 4vw, 48px) var(--sp-6) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  .compare-col.is-after {
+    padding-left: clamp(24px, 4vw, 48px);
+    padding-right: 0;
+    border-left: 1px solid var(--rule);
+  }
+  .compare-col h3 {
+    font-size: var(--fs-h3);
+  }
+  .compare-col.is-before h3 {
+    color: var(--text-3);
+  }
+  .compare-col.is-after h3 {
+    color: var(--pine);
+  }
+  .compare-col p {
+    color: var(--text-2);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    max-width: 44ch;
+  }
+  .compare-tag {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-3);
+  }
+  .compare-tag.accent {
+    color: var(--sage-dark);
+  }
+
+  /* 하루 흐름 그래프 — 점 몇 개 vs 이어진 곡선 + 미리보기 */
+  .cg {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    display: block;
+    overflow: visible;
+    font-family: var(--font-sans);
+  }
+  .cg-band {
+    fill: color-mix(in srgb, var(--text-3) 10%, transparent);
+  }
+  .cg-band.is-on {
+    fill: var(--primary-bg);
+  }
+  .cg-edge {
+    stroke: var(--border);
+    stroke-dasharray: 2 4;
+  }
+  .cg-band-cap {
+    fill: var(--text-3);
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .cg-band-cap.is-on {
+    fill: var(--sage);
+  }
+  .cg-axis line {
+    stroke: var(--border-strong);
+  }
+  .cg-axis text {
+    fill: var(--text-3);
+    font-size: 10px;
+    text-anchor: middle;
+  }
+  .cg-ghost {
+    fill: none;
+    stroke: var(--text-3);
+    stroke-width: 1.4;
+    stroke-dasharray: 1 5;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+  .cg-pts circle {
+    fill: var(--text-2);
+    stroke: var(--bg);
+    stroke-width: 2;
+  }
+  .cg-miss circle {
+    fill: var(--gold-bg);
+    stroke: var(--gold);
+    stroke-width: 1.2;
+  }
+  .cg-miss text {
+    fill: var(--gold-text);
+    font-size: 11px;
+    font-weight: 800;
+    text-anchor: middle;
+  }
+  .cg-note {
+    fill: var(--gold-text);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .cg-ahead {
+    fill: color-mix(in srgb, var(--sand) 14%, transparent);
+  }
+  .cg-now {
+    stroke: var(--text-3);
+    stroke-dasharray: 3 4;
+  }
+  .cg-now-cap {
+    fill: var(--text-2);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .cg-line {
+    fill: none;
+    stroke: var(--sage-dark);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cg-head {
+    fill: var(--sage-dark);
+    stroke: var(--bg);
+    stroke-width: 2;
+  }
+  .cg-pred,
+  .cg-walk {
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 4 5;
+  }
+  .cg-pred {
+    stroke: var(--gold);
+  }
+  .cg-walk {
+    stroke: var(--primary);
+  }
+  .cg-pred-cap,
+  .cg-walk-cap {
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .cg-pred-cap {
+    fill: var(--gold-text);
+  }
+  .cg-walk-cap {
+    fill: var(--primary-dark);
+  }
+  .cg-chip circle {
+    fill: var(--surface);
+    stroke: var(--gold);
+    stroke-width: 2;
+  }
+  .cg-chip text {
+    fill: var(--gold-text);
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  /* 화면에 들어오면 곡선이 왼쪽부터 그려지고, 미리보기 선은 그 뒤에 나타난다 */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cg-draw {
+        stroke-dasharray: 1;
+        animation: cg-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+      .cg-pred,
+      .cg-walk,
+      .cg-pred-cap,
+      .cg-walk-cap,
+      .cg-head,
+      .cg-miss {
+        animation: cg-fade linear both;
+        animation-timeline: view();
+        animation-range: cover 35% cover 50%;
+      }
+    }
+  }
+  @keyframes cg-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes cg-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @media (max-width: 980px) {
+    .compare {
+      grid-template-columns: 1fr;
+    }
+    .compare-col {
+      padding: var(--sp-6) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .compare-col:last-child {
+      border-bottom: 0;
+    }
+    .compare-col.is-after {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>
