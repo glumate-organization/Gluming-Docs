@@ -446,6 +446,10 @@ const ready = [
   }
 
   @media (max-width: 900px) {
+    /* 섹션 위아래 여백이 겹쳐 빈칸이 길어지지 않게, 좁은 화면에서는 간격을 줄인다 */
+    .section {
+      padding-block: calc(var(--section-y) * 0.55);
+    }
     .hero-grid,
     .story-grid,
     .record-grid,
