@@ -38,14 +38,33 @@ const scenes = [
   },
 ];
 
-// 참여자들이 남긴 말 — 장대 웰니스 참여자 설문(2026.11)에서 참여자가 고르거나 직접 쓴 문장 그대로. 이름은 싣지 않는다.
+// 참여자들이 남긴 말 — 장대 웰니스 참여자 설문(2026.11). 한 사람이 고르거나 직접 쓴 응답을 그 사람 카드에 모았다.
+// 문장은 응답 그대로 두고 이어 쓰기 위한 어미만 다듬었다. 이름은 싣지 않는다.
 const voices = [
-  { text: '건강할 거라고 생각한 음식이 혈당을 많이 올렸어요', who: '40대 참여자' },
-  { text: '식사 후 조금 걸었더니 평소보다 덜 오르는 게 보였어요', who: '50대 참여자' },
-  { text: '음식을 고를 때 혈당 변화를 생각하고 골라요', who: '30대 참여자' },
-  { text: '캐릭터가 있어서 의료적인 느낌이 덜 나서 좋았어요', who: '40대 참여자' },
-  { text: '운영진이 친절하게 알려줬어요', who: '50대 참여자' },
-  { text: '너무 유용하게 잘 썼어요. 덕분에 고맙습니다', who: '50대 참여자' },
+  {
+    who: '30대 참여자',
+    text: '건강할 거라고 생각한 음식이 혈당을 많이 올렸어요. 걱정했던 음식은 생각보다 괜찮았고요. 이제는 음식을 고를 때 혈당 변화를 생각하고 골라요.',
+  },
+  {
+    who: '50대 참여자',
+    text: '내 혈당이 생각보다 높았어요. 건강할 거라고 생각한 음식이 혈당을 많이 올렸고요. 그래서 단 음료나 간식을 먹는 양을 줄였어요.',
+  },
+  {
+    who: '50대 참여자',
+    text: '식사 후 조금 걸었더니 평소보다 덜 오르는 게 보였어요. 먹는 순서를 채소 먼저로 바꾸고, 천천히 먹게 됐어요. 너무 유용하게 잘 썼어요. 덕분에 고맙습니다.',
+  },
+  {
+    who: '40대 참여자',
+    text: '잠을 못 잤거나 스트레스를 많이 받은 다음 날에는 혈당이 전체적으로 높아진 게 보였어요. 식사 후 조금이라도 걷게 됐고, 가족과 건강 이야기도 했어요. 캐릭터가 있어서 의료적인 느낌이 덜 나서 좋았어요.',
+  },
+  {
+    who: '40대 참여자',
+    text: '당 떨어진다는 건 진짜였어요. 다른 참여자들과 경험을 나눌 수 있었고, 운영진이 친절하게 알려줬어요.',
+  },
+  {
+    who: '50대 참여자',
+    text: '같은 음식을 먹어도 먹는 순서나 양에 따라 혈당이 달라지는 게 보였어요. 밥, 빵, 면의 양을 줄이고 많이 먹은 날에는 밖에 나가 산책을 했어요. 재참여하게 해 주세요.',
+  },
 ];
 
 const faqs = [
@@ -129,27 +148,27 @@ const faqs = [
     </div>
   </section>
 
-  <!-- 3. 참여자들이 남긴 말 — 좌우 꽉 찬 띠. 내리는 만큼 문장이 하나씩 바뀐다(화면에 붙어 있는 동안).
-       '동작 줄이기'를 켜면 붙지 않고 여섯 문장을 모두 펼쳐 보여 준다. -->
-  <section class="voices-sec" data-voices style={`--n: ${voices.length}`}>
-    <div class="voices-stick">
-      <div class="container voices-inner">
-        <p class="voices-label">참여자들이 남긴 말</p>
-        <ul class="voices-list">
-          {
-            voices.map((v, i) => (
-              <li class:list={['voice', { 'is-on': i === 0 }]}>
-                <blockquote>“{v.text}”</blockquote>
-                <span class="voice-who">{v.who}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <div class="voices-foot">
-          <span class="voices-count" aria-hidden="true"><b data-voices-now>01</b> / {String(voices.length).padStart(2, '0')}</span>
-          <span class="voices-bar" aria-hidden="true"><span data-voices-bar></span></span>
-          <span class="voices-src">장대 웰니스 메이커스 참여자 설문(2026년 11월)에서 옮겼어요.</span>
-        </div>
+  <!-- 3. 참여자들이 남긴 말 — 좌우 꽉 찬 띠에서 카드가 천천히 흘러간다(마우스를 올리면 멈춤).
+       같은 줄을 두 번 이어 붙여 끊김 없이 돈다. 두 번째 줄은 화면 읽기 도구에서 숨긴다.
+       '동작 줄이기'를 켜면 흐르지 않고 손으로 옆으로 넘겨 본다. -->
+  <section class="voices-sec" aria-labelledby="voices-title">
+    <div class="container">
+      <h2 class="voices-label" id="voices-title">참여자들이 남긴 말</h2>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track">
+        {
+          [0, 1].map((copy) => (
+            <ul class="voices-list" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {voices.map((v) => (
+                <li class="voice">
+                  <blockquote>“{v.text}”</blockquote>
+                  <span class="voice-who">{v.who}</span>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -166,38 +185,6 @@ const faqs = [
   </section>
 </Layout>
 
-<script>
-  // 띠가 화면에 붙어 있는 동안 내린 만큼 문장을 바꾼다. '동작 줄이기'면 CSS가 전부 펼치므로 아무것도 하지 않는다.
-  const sec = document.querySelector<HTMLElement>('[data-voices]');
-  if (sec && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const items = [...sec.querySelectorAll<HTMLElement>('.voice')];
-    const now = sec.querySelector<HTMLElement>('[data-voices-now]')!;
-    const bar = sec.querySelector<HTMLElement>('[data-voices-bar]')!;
-    let cur = 0;
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = sec.getBoundingClientRect();
-      const run = r.height - window.innerHeight;
-      const p = run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
-      const i = Math.min(items.length - 1, Math.floor(p * items.length));
-      bar.style.transform = `scaleX(${(i + 1) / items.length})`;
-      if (i === cur) return;
-      items[cur].classList.remove('is-on');
-      items[i].classList.add('is-on');
-      now.textContent = String(i + 1).padStart(2, '0');
-      cur = i;
-    };
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
-</script>
 
 <style>
   /* ── HERO ── */
@@ -281,119 +268,79 @@ const faqs = [
     color: var(--sage-dark);
   }
 
-  /* ── 참여자들이 남긴 말 ── 좌우 꽉 찬 짙은 띠. 문장 수 × 55vh 만큼 스크롤하는 동안 화면에 붙어 있다 */
+  /* ── 참여자들이 남긴 말 ── 좌우 꽉 찬 낮은 띠. 카드가 오른쪽에서 왼쪽으로 계속 흐른다 */
   .voices-sec {
-    height: calc(var(--n) * 55vh + 100vh);
-    height: calc(var(--n) * 55svh + 100svh);
-    background: var(--pine);
-    color: var(--on-dark);
-  }
-  .voices-stick {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
-    display: flex;
-    align-items: center;
+    padding-block: clamp(40px, 5vw, 64px);
+    background: var(--primary-bg);
     overflow: hidden;
   }
   .voices-label {
     font-size: var(--fs-sm);
     font-weight: 800;
-    color: var(--primary-light);
+    letter-spacing: 0;
+    color: var(--sage-dark);
+  }
+  .marquee {
+    margin-top: var(--sp-5);
+    /* 양 끝을 흐리게 해서 카드가 스르륵 나타나고 사라지게 */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: voices-flow 70s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes voices-flow {
+    to {
+      transform: translateX(-50%);
+    }
   }
   .voices-list {
     list-style: none;
-    margin: var(--sp-6) 0 0;
-    padding: 0;
-    display: grid;
+    margin: 0;
+    padding: 0 0 0 clamp(14px, 1.6vw, 20px);
+    display: flex;
+    /* 카드는 글 길이만큼만. 가장 긴 카드에 키를 맞추면 짧은 카드 아래가 비어 보인다 */
+    align-items: center;
+    gap: clamp(14px, 1.6vw, 20px);
   }
-  /* 모든 문장을 한 칸에 겹쳐 두고, 켜진 것만 보인다. 높이가 흔들리지 않는다 */
   .voice {
-    grid-area: 1 / 1;
-    opacity: 0;
-    translate: 0 24px;
-    transition:
-      opacity 0.5s var(--ease),
-      translate 0.5s var(--ease);
-  }
-  .voice.is-on {
-    opacity: 1;
-    translate: 0 0;
+    flex: 0 0 auto;
+    width: clamp(280px, 30vw, 400px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding: clamp(20px, 2vw, 28px);
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    border: 1px solid var(--border-light);
   }
   .voice blockquote {
     margin: 0;
-    max-width: 18ch;
-    font-size: clamp(32px, 5.6vw, 76px);
-    font-weight: 700;
-    line-height: 1.22;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    color: var(--text);
   }
   .voice-who {
-    display: block;
-    margin-top: var(--sp-5);
-    font-size: var(--fs-body);
-    color: color-mix(in srgb, var(--on-dark) 70%, transparent);
-  }
-  .voices-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-3) var(--sp-5);
-    margin-top: clamp(32px, 5vw, 64px);
-  }
-  .voices-count {
     font-size: var(--fs-sm);
-    font-variant-numeric: tabular-nums;
-    color: color-mix(in srgb, var(--on-dark) 60%, transparent);
-  }
-  .voices-count b {
-    color: var(--on-dark);
-  }
-  .voices-bar {
-    position: relative;
-    width: clamp(80px, 14vw, 180px);
-    height: 2px;
-    background: color-mix(in srgb, var(--on-dark) 20%, transparent);
-    overflow: hidden;
-  }
-  .voices-bar span {
-    position: absolute;
-    inset: 0;
-    background: var(--primary-light);
-    transform: scaleX(calc(1 / var(--n)));
-    transform-origin: left;
-    transition: transform 0.4s var(--ease);
-  }
-  .voices-src {
-    font-size: var(--fs-xs);
-    color: color-mix(in srgb, var(--on-dark) 50%, transparent);
+    font-weight: 700;
+    color: var(--sage-dark);
   }
   @media (prefers-reduced-motion: reduce) {
-    .voices-sec {
-      height: auto;
-      padding-block: var(--section-y);
+    .marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
     }
-    .voices-stick {
-      position: static;
-      height: auto;
+    .marquee-track {
+      animation: none;
     }
-    .voices-list {
-      gap: var(--sp-6);
-    }
-    .voice {
-      grid-area: auto;
-      opacity: 1;
-      translate: none;
-      transition: none;
-    }
-    .voice blockquote {
-      max-width: none;
-      font-size: clamp(22px, 2.6vw, 32px);
-    }
-    .voices-count,
-    .voices-bar {
+    .voices-list[aria-hidden='true'] {
       display: none;
     }
   }
