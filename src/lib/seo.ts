@@ -4,6 +4,7 @@
 // 소유 확인 코드는 공개 HTML에 박히는 값이라 시크릿이 아니다 → 상수로 둔다.
 // 값이 빈 문자열이면 Layout이 해당 <meta>를 아예 렌더하지 않는다.
 
+import { features } from './features';
 import { companySite, contactEmail, kakaoChannel, storeLinks } from './links';
 
 export const SITE_URL = 'https://gluming.app';
@@ -28,6 +29,10 @@ export const pageNames: Record<string, string> = {
   '/shipping': '배송·환불 규정',
   '/blog': '혈당 노트',
 };
+
+/** 글루밍을 한 문단으로 정의하는 문장 — Organization JSON-LD 와 llms.txt 가 같은 정의를 쓴다. */
+export const SITE_SUMMARY =
+  '글루밍은 연속혈당측정(CGM) 센서가 잰 혈당을 식사·걸음·운동 같은 하루의 기록과 이어, 생활습관 관리를 돕는 웰니스 앱입니다. 행동하기 전에 혈당 흐름을 미리 그려보고, 가족·메이트와 함께 관리하도록 돕습니다. 의료기기가 아닌 웰니스 서비스이며, 의료인의 판단을 대체하지 않습니다. 운영사는 글루메이트(GLUMATE)입니다.';
 
 type JsonLd = Record<string, unknown>;
 
@@ -54,6 +59,7 @@ export function organizationSchema(): JsonLd {
     '@id': ORG_ID,
     name: SITE_NAME,
     alternateName: SITE_NAME_EN,
+    description: SITE_SUMMARY,
     url: SITE_URL,
     logo: `${SITE_URL}/apple-touch-icon.png`,
     email: contactEmail,
@@ -114,10 +120,35 @@ export function mobileAppSchema(): JsonLd {
     inLanguage: 'ko-KR',
     description:
       'CGM(연속혈당측정) 센서 값을 식사·운동 같은 하루 행동과 이어, 행동하기 전에 혈당 흐름을 미리 그려보도록 돕는 혈당 관리 습관 앱.',
+    featureList: features.map((f) => f.name),
     installUrl: [storeLinks.appStore, storeLinks.playStore],
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
     author: { '@id': ORG_ID },
     publisher: companyRef(),
+  };
+}
+
+/**
+ * 화면에 보이는 질문·답을 그대로 옮긴 FAQ. 답은 Faq 컴포넌트용 짧은 HTML 이라 태그를 떼고 평문으로 넣는다.
+ * ※ 화면에 없는 질문·답은 넣지 않는다.
+ */
+export function faqPageSchema(url: string, items: { q: string; a: string }[]): JsonLd {
+  const plain = (html: string) =>
+    html
+      .replace(/<\/p>\s*<p>/g, ' ')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    inLanguage: 'ko-KR',
+    isPartOf: { '@id': `${url}#webpage` },
+    mainEntity: items.map((it) => ({
+      '@type': 'Question',
+      name: it.q,
+      acceptedAnswer: { '@type': 'Answer', text: plain(it.a) },
+    })),
   };
 }
 
@@ -150,6 +181,8 @@ export function blogPostingSchema(post: {
   url: string;
   title: string;
   description: string;
+  /** 제목의 질문에 대한 짧은 답 (글 상단에 보이는 문단) */
+  answer?: string;
   published: string;
   modified: string;
   section: string;
@@ -165,6 +198,7 @@ export function blogPostingSchema(post: {
     mainEntityOfPage: { '@id': `${post.url}#webpage` },
     headline: post.title,
     description: post.description,
+    ...(post.answer ? { abstract: post.answer } : {}),
     datePublished: post.published,
     dateModified: post.modified,
     articleSection: post.section,

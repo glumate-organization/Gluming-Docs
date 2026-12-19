@@ -19,6 +19,8 @@ const blog = defineCollection({
         /** 검색결과·목록에 보이는 요약. 80–120자 권장 */
         description: z.string().max(160),
         /** 공개일. 이 날짜가 지나야 빌드에 포함된다 (미래 날짜 = 예약) */
+        /** 제목의 질문에 대한 짧은 답 2–3문장. 글 상단·JSON-LD abstract·llms.txt 에 쓰인다 (AI 답변 엔진이 인용하기 쉬운 자리) */
+        answer: z.string().max(220).optional(),
         publishDate: z.coerce.date(),
         updatedDate: z.coerce.date().optional(),
         category: z.enum(['혈당 기초', '식사', '운동', '생활습관']),

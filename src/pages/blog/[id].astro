@@ -37,6 +37,7 @@ const ogImage = d.cover
       url,
       title: d.title,
       description: d.description,
+      answer: d.answer,
       published: isoDate(d.publishDate),
       modified: isoDate(modified),
       section: d.category,
@@ -76,6 +77,8 @@ const ogImage = d.cover
         </figure>
       )
     }
+
+    {d.answer && <p class="post-answer">{d.answer}</p>}
 
     <div class="post-body">
       <Content />
@@ -206,6 +209,15 @@ const ogImage = d.cover
   }
   .post-cover {
     margin: 0 0 var(--sp-7);
+  }
+  /* 제목의 질문에 대한 짧은 답 — 상자·라벨 없이 왼쪽 헤어라인 한 줄만 */
+  .post-answer {
+    margin: 0 0 var(--sp-7);
+    padding-left: var(--sp-5);
+    border-left: 1px solid var(--text);
+    color: var(--text);
+    font-size: var(--fs-lead);
+    line-height: 1.7;
   }
   .post-cover :global(img) {
     width: 100%;

@@ -11,7 +11,7 @@ import ScrollTour from '../../components/ScrollTour.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import { features, type Feature } from '../../lib/features';
-import { featureBreadcrumbSchema, mobileAppSchema } from '../../lib/seo';
+import { faqPageSchema, featureBreadcrumbSchema, mobileAppSchema } from '../../lib/seo';
 
 export function getStaticPaths() {
   return features.map((f) => ({ params: { slug: f.slug }, props: { feature: f } }));
@@ -27,7 +27,11 @@ const showLoop = Boolean(loopPoster) && f.slug !== 'daily';
 <Layout
   title={f.title}
   description={f.description}
-  jsonLd={[mobileAppSchema(), featureBreadcrumbSchema(canonical, f.name)]}
+  jsonLd={[
+    mobileAppSchema(),
+    featureBreadcrumbSchema(canonical, f.name),
+    faqPageSchema(canonical, [{ q: f.question, a: f.answer }]),
+  ]}
 >
   <section class="fh">
     <div class="container fh-grid">

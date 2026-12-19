@@ -15,7 +15,7 @@ const BANNED =
 
 function assertWellness(post: Post) {
   const lines =
-    `${post.data.title}\n${post.data.description}\n${post.data.keywords.join(', ')}\n${post.body ?? ''}`.split('\n');
+    `${post.data.title}\n${post.data.description}\n${post.data.answer ?? ''}\n${post.data.keywords.join(', ')}\n${post.body ?? ''}`.split('\n');
   const hits = lines.filter((l) => BANNED.test(l));
   if (hits.length) {
     throw new Error(

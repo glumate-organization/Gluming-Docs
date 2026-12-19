@@ -6,6 +6,7 @@ import Layout from '../layouts/Layout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { programPhotos } from '../lib/assets';
 import { contactEmail } from '../lib/links';
+import { SITE_URL, faqPageSchema } from '../lib/seo';
 
 // 혈당 관리 프로그램 도입 — 보건소·지자체·기업·단체와 함께 운영하는 프로그램(교육 포함).
 // 2026-12-07 정훈님 결정: 트랙·진행 과정·비용 같은 구성은 밖에 드러내지 않는다(웰다 business 페이지 참고).
@@ -91,7 +92,7 @@ const faqs = [
 ];
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} jsonLd={[faqPageSchema(`${SITE_URL}/program/`, faqs)]}>
   <!-- 1. HERO — "어? 카페에서?" 싶은 장면부터 -->
   <section class="section hero">
     <div class="container hero-grid">
